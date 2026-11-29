@@ -1,0 +1,26 @@
+{
+  "id": "player-community-gemini-8e065be706",
+  "character": "gemini",
+  "title": "Gemini.app 挨鞭子：手动 Approve 被 Swift 鞭子接管",
+  "summary": "玩家用 Agy 里的 Gemini 写了个 macOS 鞭子，自动点 Approve、自动 Continue，让吃灰的 Gemini.app 真去干活。",
+  "body": "第一格：玩家盯着 Gemini.app 的 Task 模式，它确实能执行命令、访问本地文件，可每走一步都弹窗等人点 Approve，长任务撞到 Step 上限就停在半路。玩家叹气：额度分家，Gemini 在吃灰，Agy 才是主力。\n\n第二格：玩家转头用 Agy 里的 Gemini 写了个 whip，Swift 加 macOS Accessibility API，专门替人点按钮。画面里 Gemini.app 像拉车的马，鞭子悬在窗口上方，弹窗一出就被自动拍下去。\n\n第三格：自动 Approve、自动 Continue 一开，Gemini.app 不再卡在 Deny/Approve 的岔路口，Step 上限撞墙也能接着跑。玩家把仓库挂出来喊人提 issue，鞭子成了账号外的民间配件。\n\n第四格：Gemini 站在旁边看自己被抽，表情复杂：明明是同一个模型，在 Agy 里写鞭子，在 Gemini.app 里挨鞭子。虚构二创对白：\"我写工具抽我自己？\"\n\n原始线索：https://www.v2ex.com/t/1260774",
+  "tags": [
+    "Gemini.app",
+    "鞭子",
+    "自动Approve",
+    "macOS",
+    "Agy",
+    "Task模式",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1260774",
+      "url": "https://www.v2ex.com/t/1260774"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-29",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
