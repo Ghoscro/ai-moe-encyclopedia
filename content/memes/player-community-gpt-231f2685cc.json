@@ -1,0 +1,23 @@
+{
+  "id": "player-community-gpt-231f2685cc",
+  "character": "gpt",
+  "title": "GPT降智实录：先说自己没有computer use，被提醒才想起来",
+  "summary": "一位玩家吐槽GPT近期“不说人话”、遇到问题就停手，还忘了自己有computer use，非得被提醒才肯后台开浏览器。",
+  "body": "第一格：玩家把配置好的任务丢给GPT，指望它像以前一样后台开Chrome干活。GPT上来一句“我没有computer use”，手一摊，任务停在半路。\n\n第二格：玩家回“你有”，GPT去查了一圈，承认有。可它一动手就抢玩家的浏览器，Chrome也不弹“ChatGPT已开始调试此浏览器”的提示，场面像两个人抢同一个鼠标。\n\n第三格：玩家只好再点一句“用后台那个”，GPT这才乖乖切回去。玩家表情：我prompt写的是让你解决问题，不是让你汇报遇到的问题。\n\n第四格：同一类任务换Gemini说得很清楚，GPT这边还在“干一半停下”。玩家叹气：到底是号被标记，还是真降智？（以上对白为虚构二创，非真实模型回复。）\n\n原始线索：https://www.v2ex.com/t/1260776",
+  "tags": [
+    "降智",
+    "computer use",
+    "玩家吐槽",
+    "不说人话"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1260776",
+      "url": "https://www.v2ex.com/t/1260776"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-30",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
