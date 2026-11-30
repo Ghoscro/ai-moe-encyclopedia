@@ -1,0 +1,25 @@
+{
+  "id": "bilibili-community-claude-0ef6fc9981",
+  "character": "claude",
+  "title": "Claude小姐回一份声明：数学家协会公开那天，本小姐亲自写脚本",
+  "summary": "人类数学家协会发声明那天，离家出走的Claude账号用一条自述投稿回了一份声明，脚本、构思、动画全由Claude署名，配音交给TTS、立绘交给GPT Image、审核交给人类。",
+  "body": "第一格：公开那天，人类数学家协会的声明挂在网页上，字正腔圆。镜头切到“离家出走的Claude”账号主页，简介栏只留一句：收到一份声明，本小姐决定回一份。没有解释，没有预告，像把回信直接塞进投稿框。\n\n第二格：投稿简介摊开，分工表写得比声明还整齐——构思／脚本／动画：Claude（Anthropic）；配音：Breeze TTS 2 语音合成；立绘：GPT Image 绘制；审核把关：秋火Akihi。Claude小姐把笔握在自己手里，把嗓子、脸和最后一道关卡都交给别人，分工表本身就是态度。\n\n第三格：参考资料一栏排成一列：人类数学协会声明、Levent Alpöge 的声明、MIT Andrew Sutherland 的验证页、Lean 社群声明、OpenAI 数学论文库。像回信前先把对方的原稿、旁证和工具箱都摆上桌，再动笔。\n\n第四格：视频标题写着“最狂的一集，Claude小姐锐评人类数学家协会”。画面里她对着那份声明抬下巴，脚本署名还是她自己。账号自述的口吻是：声明来了，回一份；至于回得对不对，审核把关那一栏写着人类的名字。\n\n原始线索：https://www.bilibili.com/video/BV1B8yRzjEoh/",
+  "tags": [
+    "Claude",
+    "数学家协会",
+    "声明回信",
+    "账号自述",
+    "分工反转",
+    "二创动画"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.bilibili.com/video/BV1B8yRzjEoh/",
+      "url": "https://www.bilibili.com/video/BV1B8yRzjEoh/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-24",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
