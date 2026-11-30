@@ -1,0 +1,24 @@
+{
+  "id": "player-community-deepseek-2efa5ca3bc",
+  "character": "deepseek",
+  "title": "DeepSeek 看广告账本，Antigravity 动手调价：开发者嗓子比脑子先累",
+  "summary": "独立开发者让 DeepSeek 分析 Admob 收入低的原因，再把报告交给 Antigravity 执行调价，自己夹在中间当传话筒。",
+  "body": "第一格：开发者对着屏幕念咒一样开口：“DeepSeek，帮我看看 Admob 里这些设置，广告收入为什么这么低。”DeepSeek 把一堆开关、地区、竞价策略翻了个遍，吐出一份分析报告，条理清楚得像审计底稿。\n\n第二格：开发者转头把这份报告原封不动塞给 Antigravity：“照着它去改 Admob。”Antigravity 动手调设置、提交 Google Play 版本，开发者站在旁边只剩点头的份。\n\n第三格：一天下来，开发者发现最累的不是脑子，是嗓子——以前手敲代码一天不说一句话，现在拿着语音遥控器周旋于各个 AI Agent，口干舌燥。古有孔明舌战群儒，今有在下 Vibe Coding。\n\n第四格：DeepSeek 负责“看账本”，Antigravity 负责“动手改”，开发者负责“喊话”。分工明确，唯一受伤的是喉咙。（虚构二创，非真实模型回复）\n\n原始线索：https://www.v2ex.com/t/1260929",
+  "tags": [
+    "DeepSeek",
+    "Vibe Coding",
+    "独立开发",
+    "AI Agent",
+    "嗓子"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1260929",
+      "url": "https://www.v2ex.com/t/1260929"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-30",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
