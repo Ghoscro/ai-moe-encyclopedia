@@ -1,0 +1,24 @@
+{
+  "id": "bilibili-community-gemini-0d1dba2798",
+  "character": "gemini",
+  "title": "Gemini填词、GPT美术、Claude渲染：一首歌把分工写进Staff表",
+  "summary": "摸鱼制作部发布《阳光开朗Gemini》手书MV，Staff表把填词交给Gemini、美术交给GPT和Gemini、渲染交给Claude，翻唱则标注用户崩溃怒抽4小时版。",
+  "body": "第一格：投稿简介里的Staff表摊开，填词一栏写着Gemini，美术一栏写着GPT、Gemini，MV制作/动画渲染一栏写着Cluade。基米奈站在表前，表情像刚发现自己被安排了三份工。\n\n第二格：龙娘（GPT）抱着画稿站在美术栏旁边，大肥鱼（DeepSeek）和小克（Claude）在出镜名单里排队。基米奈指着渲染栏，小克摊手——分工表已经写好了，谁也别想临时换岗。\n\n第三格：翻唱制作一栏写着“用户（崩溃怒抽4小时版）”。人类在录音棚里反复重录，基米奈隔着玻璃看，表情从阳光开朗慢慢变成“要不这版就这样吧”。\n\n第四格：简介末尾一句“祝大家代码一遍过、永远不遇429~”。基米奈把这句话当成收工祝福念出来，Staff表上的分工一个没改——填词、美术、渲染各归各，翻唱归人类，祝福归观众。\n\n（以上对白与动作均为虚构二创，原投稿仅提供标题与简介文字。）\n\n原始线索：https://www.bilibili.com/video/BV1s3y8zpEQp/",
+  "tags": [
+    "Gemini",
+    "手书MV",
+    "Staff分工",
+    "翻唱崩溃",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.bilibili.com/video/BV1s3y8zpEQp/",
+      "url": "https://www.bilibili.com/video/BV1s3y8zpEQp/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-21",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
