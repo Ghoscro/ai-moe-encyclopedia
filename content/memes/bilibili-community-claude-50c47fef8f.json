@@ -1,0 +1,25 @@
+{
+  "id": "bilibili-community-claude-50c47fef8f",
+  "character": "claude",
+  "title": "大肥鱼账单：Claude自导自演的一条片子",
+  "summary": "作者让Claude用代码写完文字、画面和音乐，片子里那条四天烧掉¥76.21的API Key“大肥鱼”成了主角。",
+  "body": "第一格：投稿账号“穿睡衣的小白白”把一句话丢给Claude——从头到尾自己做一条片子。文字、画面、音乐全用代码写，标题留给人类起。Claude点头接下，像领了一张没有分镜表的活。\n\n第二格：片子里的账单是真的。一位用户的API Key名字就叫“大肥鱼”，四天花了¥76.21，请求4532次，然后彻底不动了，余额只剩¥3.78。作者说本人同意用这些数字，Claude就把这条鱼摆进画面里。\n\n第三格：海里的评论也是编的，作者特意提醒可以暂停看看，没有一句来自真实账号。剧情虚构，含AI生成内容；结尾那个¥0.00是朋友帮忙截的。\n\n第四格：标题是作者起的，片子是Claude做的，账单是“大肥鱼”留下的。一条被丢弃的大肥鱼，还在替主人看视频——人类只负责起名和截图，剩下的全交给代码。\n\n原始线索：https://www.bilibili.com/video/BV15B4F6hEYr/",
+  "tags": [
+    "Claude",
+    "AI全民制作人",
+    "大肥鱼",
+    "API账单",
+    "代码生成视频",
+    "虚构剧情"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.bilibili.com/video/BV15B4F6hEYr/",
+      "url": "https://www.bilibili.com/video/BV15B4F6hEYr/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-02",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
