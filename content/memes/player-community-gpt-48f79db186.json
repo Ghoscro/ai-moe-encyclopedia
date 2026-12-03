@@ -1,0 +1,24 @@
+{
+  "id": "player-community-gpt-48f79db186",
+  "character": "gpt",
+  "title": "GPT夸完创意，开发者转头后悔注册域名",
+  "summary": "开发者把邮件笔友匹配平台的想法拿去问 ChatGPT，得到一句“好创意”，当天注册域名 MeetByMail.com，随后在 V2EX 发帖后悔求接盘。",
+  "body": "第一格：开发者把一整套产品构想摊在 ChatGPT 面前——不做即时聊天，不做好友关系，只负责匹配笔友，真正的社交发生在邮箱里。ChatGPT 回了一句“这是个好创意”，语气平稳得像盖章。\n\n第二格：开发者当场热血上头，打开 CloudFlare，手指一敲，MeetByMail.com 注册成功。屏幕上域名亮着，像刚领回来的奖状。\n\n第三格：热情退潮得比域名解析还快。开发者坐在电脑前盯着这个域名，越想越觉得“我到底要拿它干嘛”，于是跑到 V2EX 发帖：今天注册了域名，但现在后悔了，有人接盘吗？\n\n第四格：帖子里还认真复述了 ChatGPT 帮他梳理的定位——平台只负责找人，通信交给 Gmail、Outlook。创意被夸得很完整，域名也买得很干脆，唯独“后悔”两个字来得最快。虚构二创：那句“好创意”是开发者转述的 ChatGPT 评价，不是本条目替模型补的回复。\n\n原始线索：https://www.v2ex.com/t/1261973",
+  "tags": [
+    "ChatGPT",
+    "域名",
+    "笔友平台",
+    "V2EX",
+    "独立开发者"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1261973",
+      "url": "https://www.v2ex.com/t/1261973"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-03",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
