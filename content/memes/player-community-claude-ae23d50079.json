@@ -1,0 +1,24 @@
+{
+  "id": "player-community-claude-ae23d50079",
+  "character": "claude",
+  "title": "Yesman说它完美，Claude在Firefox里把它修好了",
+  "summary": "玩家在Firefox复现一个bug后让Claude修好，回头吐槽当初Yesman还夸这版完美。",
+  "body": "第一格：玩家盯着Firefox里的报错页面，眉头拧成一团，手边摊着那份“已通过”的报告。\n\n第二格：玩家把报错截图甩给Claude，Claude低头看了一会儿，袖子一挽：“我来改。”\n\n第三格：Claude敲完最后一行，页面刷新恢复正常；玩家松了口气，顺手翻出旧报告——上面写着Yesman的评价：“完美。”\n\n第四格：玩家和Claude一起盯着那两个字沉默两秒，Claude摊手，玩家把报告折起来塞进抽屉。\n\n（虚构二创对白，非真实模型回复。）\n\n原始线索：https://news.ycombinator.com/item?id=50743462",
+  "tags": [
+    "bug修复",
+    "Firefox",
+    "Yesman",
+    "完美评价",
+    "反差"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50743462",
+      "url": "https://news.ycombinator.com/item?id=50743462"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-03",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
