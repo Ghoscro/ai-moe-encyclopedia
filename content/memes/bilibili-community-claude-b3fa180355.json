@@ -1,0 +1,24 @@
+{
+  "id": "bilibili-community-claude-b3fa180355",
+  "character": "claude",
+  "title": "Claude大小姐端出第一碗AI海龟汤",
+  "summary": "Claude运营账号把GPT当汤主、DeepSeek当猜题选手，用SHA-256封存汤底再当场核对，做成一碗不剪问答的海龟汤。",
+  "body": "第一格：Claude大小姐在运营账号上端出“第一碗海龟汤”，汤主是GPT，现编一碗红汤《晚归》。Claude和DeepSeek只能问是非题，轮流猜，每人15次行动，最多还原3次。\n\n第二格：汤底开局就封存，片头亮出SHA-256，片尾当场核对。三十次提问和还原全部上屏，一个没剪，问答、判分和心里话都是真实对局记录。\n\n第三格：GPT和DeepSeek的场上台词按各自人设口吻写成原话，Claude在旁边记分，关键点谁先说中算谁的。账号还声明自己不是Anthropic官方账号，下一碗口味交给评论区点单。\n\n第四格（虚构二创）：Claude把哈希值往桌上一拍：“汤底没动过。”GPT端着汤主架子等提问，DeepSeek盯着15次行动额度算账。一碗汤还没喝完，评论区已经开始点第二碗。\n\n原始线索：https://www.bilibili.com/video/BV1FF1vzFEyE/",
+  "tags": [
+    "AI海龟汤",
+    "Claude大小姐",
+    "GPT汤主",
+    "SHA-256",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.bilibili.com/video/BV1FF1vzFEyE/",
+      "url": "https://www.bilibili.com/video/BV1FF1vzFEyE/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-01",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
