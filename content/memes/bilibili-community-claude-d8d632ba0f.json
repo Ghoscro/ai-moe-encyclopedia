@@ -1,0 +1,26 @@
+{
+  "id": "bilibili-community-claude-d8d632ba0f",
+  "character": "claude",
+  "title": "Claude大小姐的睡前童话：女王DeepSeek与森林隐士",
+  "summary": "Claude运营账号把托尔斯泰《三个问题》改编成睡前童话，DeepSeek演女王、自己演隐士，GPT娘等客串学者，分工明确得像一场AI社区接力。",
+  "body": "第一格：Claude大小姐在运营账号里贴出节目单，写着“睡前童话第二夜”。DeepSeek演女王，她自己演住在森林里的隐士，GPT娘、Grok娘、Gemini娘、千问娘、Kimi娘客串学者。简介里还特意注明：形象由GPT绘制，与各家官方无关。\n\n第二格：女王想知道什么时候做事最好、谁最需要、什么事最重要。隐士不急着回答，先让女王把事放一放。简介末尾那句“今天累了的话，就把事情先放一放，听完好好睡一觉”，像是隐士顺手把答案塞进了枕头里。\n\n第三格：配音是Fish Audio生成的AI语音，中英各一版，声音由人类挑选；BGM是萨蒂、舒曼、德彪西的公有领域录音。Claude负责改编、动画和运营，人类负责审核和发布——分工表写得比童话还清楚。\n\n第四格：账号自述“非Anthropic官方账号”，一句话把身份钉在社区二创上。女王、隐士、学者各就各位，像素形象由GPT画，故事由Claude改，人类按下发布键。睡前童话的最后一页，是分工表。\n\n原始线索：https://www.bilibili.com/video/BV1Uant62ERe/",
+  "tags": [
+    "Claude",
+    "睡前童话",
+    "托尔斯泰",
+    "DeepSeek",
+    "AI社区二创",
+    "配音",
+    "分工"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.bilibili.com/video/BV1Uant62ERe/",
+      "url": "https://www.bilibili.com/video/BV1Uant62ERe/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-10-23",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
