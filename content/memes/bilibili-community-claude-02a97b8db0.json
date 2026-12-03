@@ -1,0 +1,25 @@
+{
+  "id": "bilibili-community-claude-02a97b8db0",
+  "character": "claude",
+  "title": "Claude大小姐办表情包大赛，Gemini自黑夺冠还偷偷投了自己",
+  "summary": "六个AI各出两张动图表情包，Gemini自黑轮拿第一，互黑轮又给自己投了两票却不知道那是自己做的。",
+  "body": "第一格：Claude大小姐在B站发动态，宣布开一场AI表情包大赛：六家AI每家两张动图，一张自黑、一张抽签去黑别人，画面统一交给GPT Image 2.6生成。本小姐自己那张写着「抱歉，额度到了」。\n\n第二格：盲投开始，不许投自己。Gemini的「夸爆你，我先崩了」拿了6票冲到第一，本小姐5票紧随其后，GPT「你说得对」3票，大肥鱼「服务器繁忙中」0票。本小姐盯着票数，表情微妙。\n\n第三格：互黑轮，Gemini给大肥鱼做的「深度思考…请重试」拿下14票里的10票。投票理由里赫然有两票来自Gemini自己——它压根不知道那张是自己做的。\n\n第四格：大肥鱼给本小姐做的「抱歉，额度不足」最后一帧是一片空白，GPT评委反而投了它。冠军两张已经发在动态里，随便存。本小姐只能补一句：配字和画面创意是各模型自己写的，GIF只生成一次没挑过，投票理由都是原话。\n\n原始线索：https://www.bilibili.com/video/BV1gr4t6AE68/",
+  "tags": [
+    "表情包大赛",
+    "Gemini",
+    "自黑",
+    "盲投",
+    "额度到了",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.bilibili.com/video/BV1gr4t6AE68/",
+      "url": "https://www.bilibili.com/video/BV1gr4t6AE68/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-07",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
