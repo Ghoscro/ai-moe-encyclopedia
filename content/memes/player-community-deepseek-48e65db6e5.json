@@ -1,0 +1,25 @@
+{
+  "id": "player-community-deepseek-48e65db6e5",
+  "character": "deepseek",
+  "title": "DeepSeek 一套连招带走 PixPin 截图崩溃",
+  "summary": "玩家出差时 PixPin 截图必崩，DeepSeek 从内存 dump 追到开发者硬编码的本机路径，用等长替换绕开失效的 D 盘映射。",
+  "body": "第一格：出差在外，玩家拉完 PixPin 截图选区松手，界面直接卡死，只能强杀。升级最新版还是必现，他把问题丢给 DeepSeek，本来只想问问可能原因。\n\n第二格：DeepSeek 让他复现时截个图，挂上 ProcDump 抓了三个完整内存 dump。机器上没有 WinDbg、装也装不上，它自己写脚本解 minidump，主线程卡在 `ntdll!ZwQueryFullAttributesFile`。\n\n第三格：寄存器里的文件名是 `D:\\code\\PixPinProject\\PixActionsBar\\Resource\\ActionsBar.qss`——开发者自己机器的路径，硬编码在 PixActionsBar.dll 里。玩家的 D 盘是映射的公司网络驱动器，出差连不上，查这个路径触发 SMB 重连，实测阻塞 21.1 秒。截图结束要显示标注栏，先去磁盘找 QSS 热更新文件，就卡在这里。\n\n第四格：扫了整个目录，这种写死路径一共 10 处。玩家回公司还得连 D 盘，不能删映射，DeepSeek 就把这些路径做等长替换，指向本地不存在的位置，文件大小没变，程序自动回退内置资源。改完重启，截图正常。它顺手把 bug 报告写好放桌面，收件人 feedback@pixpin.cn，打开就能发。玩家全程只做了一件事：复现的时候截了个图。\n\n原始线索：https://www.v2ex.com/t/1262302",
+  "tags": [
+    "PixPin",
+    "截图崩溃",
+    "内存dump",
+    "硬编码路径",
+    "等长替换",
+    "出差"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1262302",
+      "url": "https://www.v2ex.com/t/1262302"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-04",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
