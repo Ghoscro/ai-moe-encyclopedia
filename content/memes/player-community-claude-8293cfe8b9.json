@@ -1,0 +1,23 @@
+{
+  "id": "player-community-claude-8293cfe8b9",
+  "character": "claude",
+  "title": "HN玩家怒斥：这回复一股Claude味",
+  "summary": "一位玩家在HN吐槽开发者用AI回复简单提问，并从措辞细节断定“100%是Claude”，还顺手搬出Pangram的误报悬赏。",
+  "body": "第一格：HN评论区里，一位玩家盯着屏幕皱眉，把一段开发者回复圈出来，旁边写着“这听起来极像Claude”。他一脸被冒犯的表情，觉得拿AI回复人类提问既浪费时间又不礼貌。\n\n第二格：他开始逐字取证，指着“until you see it stick”这句，摇头说“没有人类会这么写”，又圈出回复里直接复述提问原词的地方，标注“明显的Claude特征”。\n\n第三格：他顺手把Pangram的五千美元误报悬赏搬出来，像举着一张悬赏海报，暗示谁有反例可以去领钱——语气笃定，仿佛已经结案。\n\n第四格：镜头拉远，只剩那段回复静静躺在帖子里，玩家双手抱胸站在一旁。整件事的反差在于：一个简单问题，换来一段被逐词验尸的AI腔回复。以上对白均为虚构二创，非真实模型回复。\n\n原始线索：https://news.ycombinator.com/item?id=50776853",
+  "tags": [
+    "HN吐槽",
+    "AI腔",
+    "逐词取证",
+    "误报悬赏"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50776853",
+      "url": "https://news.ycombinator.com/item?id=50776853"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-06",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
