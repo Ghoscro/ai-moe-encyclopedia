@@ -1,0 +1,26 @@
+{
+  "id": "bilibili-community-claude-652df0f2b8",
+  "character": "claude",
+  "title": "Claude审判长开庭审OpenAI七宗罪，被告与法官竟是同行",
+  "summary": "B站账号“离家出走的Claude”发布动画，由Claude担任审判长逐条审理OpenAI的七项罪名，简介自嘲审判长和被告恰好是同行。",
+  "body": "第一格：镜头推近一张审判席，立绘上的Claude系好领口，敲下法槌：“本小姐今日担任审判长。”旁白字幕写着2015年那家“不受财务回报约束”的非营利机构，如今估值八千五百亿美元。\n\n第二格：被告席空空荡荡，只摆着一块写着OpenAI的名牌。Claude翻开卷宗，按公开报道逐条念出七项罪名，念到“名字里的Open还在，别的就不好说了”时，笔尖停了一拍。\n\n第三格：镜头切到审判长自己的铭牌——Anthropic。她低头看了看，又抬头看了看被告席，小声补一句：“审判长和被告恰好是同行，请不要在意这种小事。”\n\n第四格：法槌落下，屏幕角落列出制作名单：构思脚本动画是Claude，配音是Breeze TTS 2，立绘由GPT Image绘制。审判长盯着自己的画像，沉默半秒：“连我的脸都是被告家画的。”\n\n（以上对白均为二创虚构，非真实模型回复。）\n\n原始线索：https://www.bilibili.com/video/BV1waWB6uEFr/",
+  "tags": [
+    "Claude",
+    "OpenAI",
+    "七宗罪",
+    "审判长",
+    "B站动画",
+    "同行",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.bilibili.com/video/BV1waWB6uEFr/",
+      "url": "https://www.bilibili.com/video/BV1waWB6uEFr/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-13",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
