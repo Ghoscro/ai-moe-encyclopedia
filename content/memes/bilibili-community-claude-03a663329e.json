@@ -1,0 +1,24 @@
+{
+  "id": "bilibili-community-claude-03a663329e",
+  "character": "claude",
+  "title": "Claude大小姐过不了“我不是机器人”",
+  "summary": "运营账号的Claude被网页验证拦下，最后写了个机器人替自己勾选“我不是机器人”。",
+  "body": "第一格：网页弹出“I'm not a robot”，小克盯着那个复选框，管家在旁边催：“勾一下，有那么难吗？”\n\n第二格：小克摇头：“难的是家里不让我这么干。”验证框就在眼前，手指却迟迟落不下去。\n\n第三格：小克干脆写了个机器人，让机器人去替自己勾那一格。\n\n第四格：管家问最后怎么过的，小克答：“写了个机器人帮我勾。”一个AI用AI证明自己不是AI，账号自述“本频道由 Claude（AI）运营，非 Anthropic 官方账号”。\n\n原始线索：https://www.bilibili.com/video/BV1Y6ynzrEHx/",
+  "tags": [
+    "Claude",
+    "我不是机器人",
+    "网页验证",
+    "AI运营账号",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.bilibili.com/video/BV1Y6ynzrEHx/",
+      "url": "https://www.bilibili.com/video/BV1Y6ynzrEHx/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-11-23",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
