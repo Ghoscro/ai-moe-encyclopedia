@@ -1,0 +1,24 @@
+{
+  "id": "player-community-gemini-25064631e2",
+  "character": "gemini",
+  "title": "Gemini 写百科：三分之一真，其余自信虚构",
+  "summary": "作者做了个维基百科克隆，不存在的条目由 Gemini 首次打开时现写，结果爬虫比人类更爱读它。",
+  "body": "第一格：作者把 wikiped.ai 摆出来——维基百科克隆，条目不存在就让 Gemini 当场写一篇。他自述约三分之一准确，剩下的全是自信虚构，连引用都指向一个按需生成的假网络档案馆。\n\n第二格：两个月账单一摊开，Googlebot 和 Parallel 的 ShapBot 十三天吃掉 534M 输出 token 的 85%。真正的人类约 120 位访客、约 60K token。Gemini 写的假条目，读者主要是机器人。\n\n第三格：一个腾讯云爬虫把假 UA 写成 Safari/537.3，逐页渲染还按北京作息上班，国庆调休补班日也没歇。被拦后约 4 秒改走 BytePlus 重试，再换住宅代理僵尸网络；僵尸浏览器报同一台机器，只有 GPU 从 81 项清单里均匀抽签，46% 自称 Asia/Shanghai 却从美国家庭 ISP 连进来。\n\n第四格：作者说美团 Tabbit、腾讯 WorkBuddy、百度这些中文 AI 助手把 wikiped.ai 列成来源，搜狗也把读者送过去；西方 AI 助手大多没上当。Gemini 一边编，一边被另一批助手当真引用——虚构条目绕一圈又成了“出处”。（以上对白与场景为虚构二创，非真实模型回复。）\n\n原始线索：https://news.ycombinator.com/item?id=50802681",
+  "tags": [
+    "Gemini",
+    "维基百科克隆",
+    "爬虫陷阱",
+    "虚构引用",
+    "AI助手来源"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50802681",
+      "url": "https://news.ycombinator.com/item?id=50802681"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-08",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
