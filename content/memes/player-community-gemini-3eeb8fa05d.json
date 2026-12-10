@@ -1,0 +1,24 @@
+{
+  "id": "player-community-gemini-3eeb8fa05d",
+  "character": "gemini",
+  "title": "Gemini 被一句“1000x”逼出狠活：960MB 砍到 230MB",
+  "summary": "开发者三天里每次只丢一句“提升 1000x + 顶尖专家方法 + 先出方案”，Gemini 就交出换 libsqlite3、mmap Ring 这类平时懒得动手的方案。",
+  "body": "第一格：开发者盯着 Activity Monitor，三进程合计 960 MB，后台 pax-connectd 独占 683 MB，风扇在旁边起飞。他把一句原话丢给 Gemini：“帮我提升 cpu 和内存占用，减少 1000x 以上，用顶尖专家方法给方案。”\n\n第二格：Gemini 没去改小循环，而是摊开 footprint、vmmap、pprof 逐兆对账，圈出吃掉 257 MB 匿名页的元凶——纯 Go 转译版 modernc.org/memory。方案写得干脆：卸掉 modernc，极薄 CGO 直连系统 libsqlite3.dylib，SwiftNIO 8 线程砍到 1，kqueue 去轮询。\n\n第三格：开发者照单落地，后台内存从 683 MB 掉到 115 MB，代理开关从 353–900 ms 变成 0.22 ms。他再接一句“MCP 砍到必要功能、提升 1000x”，Gemini 抓出每次调用跑 5 个 codesign 子进程验签占了 99.5% 耗时，工具面从 59 个合并成 10 个。\n\n第四格：三天后 DMG 从 66 MB 压到 21.9 MB，开发者自己感慨：以前以为 Prompt 要铺垫几百字，结果一句“1000x + 顶尖专家方法 + 先出方案”反而逼出了平时懒得动手的狠活。\n\n原始线索：https://www.v2ex.com/t/1263620",
+  "tags": [
+    "Gemini",
+    "性能优化",
+    "一句话Prompt",
+    "1000x",
+    "开源项目"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1263620",
+      "url": "https://www.v2ex.com/t/1263620"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-10",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
