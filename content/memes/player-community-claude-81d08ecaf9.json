@@ -1,0 +1,23 @@
+{
+  "id": "player-community-claude-81d08ecaf9",
+  "character": "claude",
+  "title": "Claude先问贵不贵，订阅用户照样省着用",
+  "summary": "一位订阅用户分享成本估算时提到，Claude在动手前先提醒“这样做会很贵，你确定吗”，于是他把省API费的经验挪到省会话额度上。",
+  "body": "第一格：玩家在帖子里摊开一张成本估算表，边写边嘀咕“这只是估算，别当真”。旁边Claude探出头，表情认真：“照你说的做会很贵，你确定吗？”\n\n第二格：玩家一愣，指着屏幕解释：“我走的是订阅，不按API计费。”Claude仍保持谨慎脸，像在替钱包把关。\n\n第三格：玩家把表格翻到背面，写上“会话额度”四个字，自嘲道：“API的钱省不了，额度总得省吧。”\n\n第四格：Claude点头，玩家收起表格，评论区只留下这句提醒被反复引用——贵不贵先问清楚，再动手。\n\n（以上对白为虚构二创，原帖只转述了Claude那句提醒。）\n\n原始线索：https://news.ycombinator.com/item?id=50837092",
+  "tags": [
+    "成本提醒",
+    "订阅额度",
+    "先问再做",
+    "玩家自述"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50837092",
+      "url": "https://news.ycombinator.com/item?id=50837092"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-10",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
