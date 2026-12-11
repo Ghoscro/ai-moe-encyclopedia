@@ -1,0 +1,24 @@
+{
+  "id": "player-community-claude-96e7ab259e",
+  "character": "claude",
+  "title": "十二岁儿子用Claude给TI-92写游戏",
+  "summary": "一位家长分享：十二岁的儿子把GitHub上的样例游戏喂给Claude，让它改写新游戏，再装进TI-92计算器里玩。",
+  "body": "第一格：客厅桌上摊着一台TI-92计算器，十二岁的男孩把数据线插好，屏幕亮着，旁边是打开的GitHub页面。父亲站在门口，一脸“这玩意儿还能跑Python？”\n\n第二格：男孩把几个样例游戏代码贴进Claude的对话窗口，敲下一句“照着这个风格再写一个”。Claude那边安静地吐出代码，男孩盯着屏幕，手指在计算器键盘上比划。\n\n第三格：代码传进计算器，男孩按下运行键，屏幕跳出一个简陋但能动的小游戏。父亲凑过来看，表情从疑惑变成“等等，这是你自己弄的？”\n\n第四格：男孩又切回Claude，让它把现有游戏改得更难一点。父亲在旁边小声感叹：原来不是让AI替他写作业，是让AI替他当游戏工作室。（以上对白为虚构二创，原帖只记录了儿子的做法和父亲的评价。）\n\n原始线索：https://news.ycombinator.com/item?id=50859531",
+  "tags": [
+    "Claude",
+    "TI-92",
+    "Python",
+    "亲子",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50859531",
+      "url": "https://news.ycombinator.com/item?id=50859531"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-12",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
