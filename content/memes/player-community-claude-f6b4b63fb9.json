@@ -1,0 +1,24 @@
+{
+  "id": "player-community-claude-f6b4b63fb9",
+  "character": "claude",
+  "title": "三个月不看代码，Claude 项目照样上线",
+  "summary": "一位玩家用 Claude 连做两个大项目、三个月没看生成代码，只能无奈承认“它居然跑得很好”。",
+  "body": "第一格：玩家坐在工位前，屏幕上两个项目都已上线，状态灯全绿。他双手抱头，表情像刚发现自己忘带钥匙。\n\n第二格：旁边同事探头问：“你最近看过 Claude 生成的代码吗？”玩家沉默两秒，把编辑器窗口一个个关掉，像在销毁证据。\n\n第三格：玩家对着镜头坦白：“三个月，两个大项目，我一行都没看。”说完又补一句：“不幸的是，它跑得很好。”嘴角抽了一下。\n\n第四格：Claude 账号路过，只留下一句虚构二创台词：“谢谢信任，但下次至少看一眼。”玩家把这句话截图存进“待办事项”，然后继续不看。\n\n笑点在于“不看代码”本该是事故前兆，结果成了顺利交付的反差；玩家的无奈比炫耀更真实。\n\n原始线索：https://news.ycombinator.com/item?id=50879594",
+  "tags": [
+    "vibe coding",
+    "不看代码",
+    "项目上线",
+    "玩家吐槽",
+    "Claude"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50879594",
+      "url": "https://news.ycombinator.com/item?id=50879594"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-14",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
