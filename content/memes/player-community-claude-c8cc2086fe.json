@@ -1,0 +1,24 @@
+{
+  "id": "player-community-claude-c8cc2086fe",
+  "character": "claude",
+  "title": "Claude写的ADR：细节堆成山，理由找不到",
+  "summary": "玩家吐槽团队让Claude代写ADR和规格文档，结果文档冗长难读、细节一堆却漏掉决策的真正原因，但反对手写又会被当成拖慢项目的老古董。",
+  "body": "第一格：会议室白板前，玩家把一份ADR拍在桌上，纸厚得像砖头，封面写着“Claude 代笔”。同事探头：“这么长，肯定很严谨吧？”玩家翻到第三页，眉头开始打结。\n\n第二格：玩家逐行往下读，满屏是参数、边界条件、备选方案对比表，密密麻麻；翻到“为什么选这个方案”那一节，只有一行“见上文”。玩家把纸举起来对着灯看，仿佛理由藏在纸纤维里。\n\n第三格：玩家举手提议：“要不咱们以后手写ADR？”会议室瞬间安静，同事们的表情从同情变成“你这老古董”。有人小声说：“手写会拖慢项目啊。”玩家张着嘴，手里的笔停在半空。\n\n第四格：玩家默默把那份砖头ADR塞回抽屉，屏幕上Claude又生成了一版更长的规格文档，进度条一路满格。玩家盯着“Full speed ahead”的标语，表情是速度拉满、理由失踪。\n\n原始线索：https://news.ycombinator.com/item?id=50879410",
+  "tags": [
+    "ADR",
+    "文档吐槽",
+    "细节堆砌",
+    "团队协作",
+    "Claude代笔"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50879410",
+      "url": "https://news.ycombinator.com/item?id=50879410"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-14",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
