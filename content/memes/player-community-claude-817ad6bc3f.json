@@ -1,0 +1,24 @@
+{
+  "id": "player-community-claude-817ad6bc3f",
+  "character": "claude",
+  "title": "Claude 给玩家搭 Ansible 部署，2012 老工具反杀新潮科技",
+  "summary": "玩家让 Claude 用 Ansible 部署自己的副业项目，感慨 2012 年的老部署工具居然吊打一众新方案。",
+  "body": "第一格：玩家把一堆副业项目丢给 Claude，说“帮我部署一下”。Claude 翻了一圈现代部署工具，眉头越皱越紧。\n\n第二格：Claude 默默打开 2012 年的 Ansible 文档，手指在键盘上敲得飞快，表情像捡到了宝。\n\n第三格：玩家看着部署成功的终端输出愣住：“这玩意儿比我试过的所有新科技都稳？”Claude 摊手，一脸“我也没想到”。\n\n第四格：两人对着 2012 年的老工具沉默三秒，玩家感慨一句“老古董反杀”，Claude 在旁边默默把 Ansible 记进了常用清单。\n\n（以上对白为虚构二创，原帖只提到 Claude 搭了 Ansible 部署并感慨老工具更强。）\n\n原始线索：https://news.ycombinator.com/item?id=50877099",
+  "tags": [
+    "Ansible",
+    "部署",
+    "老工具",
+    "副业项目",
+    "反差"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50877099",
+      "url": "https://news.ycombinator.com/item?id=50877099"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-13",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
