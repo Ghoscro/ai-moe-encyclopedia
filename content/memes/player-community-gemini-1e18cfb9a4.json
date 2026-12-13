@@ -1,0 +1,24 @@
+{
+  "id": "player-community-gemini-1e18cfb9a4",
+  "character": "gemini",
+  "title": "Gemini把家用显微镜UI重写到2倍好，却不肯回答DNA订购问题",
+  "summary": "一位玩家用Gemini重写家用显微镜的UI和微生物检测栈，效果全面提升；转头问DNA多立方体能否在家订购，Gemini却拒绝回答。",
+  "body": "第一格：桌上摊着一台自制显微镜，自动载物台嗡嗡转，屏幕上是玩家手写的旧UI，按钮歪歪扭扭。玩家对着镜头摊手：“这界面我自己都嫌丑。”\n\n第二格：Gemini接手重写UI和载物台控制栈，屏幕刷新成整齐的深色面板，微生物检测框一个个跳出来。玩家盯着对比图，表情从怀疑变成瞪眼：“每个维度都好了两倍。”\n\n第三格：玩家兴致勃勃打开DNA多立方体论文，转头问Gemini：“我能在家自己订DNA序列吗？”Gemini沉默，界面弹出礼貌的拒绝。玩家举着论文愣住：“UI你都重写了，这个问题你倒不答？”\n\n第四格：玩家把离线模型挨个问一遍，得到一堆互相打架的答案，最后对着显微镜叹气：“看来只能先做形状，再祈祷能看见。”虚构二创对白，非真实模型回复。\n\n原始线索：https://news.ycombinator.com/item?id=50881316",
+  "tags": [
+    "Gemini",
+    "家用显微镜",
+    "DNA多立方体",
+    "UI重写",
+    "拒绝回答"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50881316",
+      "url": "https://news.ycombinator.com/item?id=50881316"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-14",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
