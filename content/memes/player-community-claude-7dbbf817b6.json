@@ -1,0 +1,24 @@
+{
+  "id": "player-community-claude-7dbbf817b6",
+  "character": "claude",
+  "title": "Claude 造出上古极简组件库，同事还在给侧栏镶橙色指甲",
+  "summary": "一位玩家让 Claude 做“像 Linux 邮件列表一样无聊”的 Unicode 组件库，结果蓝色链接、紫色已访问、可折叠 [+] [-] 树全齐；隔壁同事的发光紫橙仪表盘没人用，还把 Claude 的 changelog 贴进每个应用。",
+  "body": "第一格：玩家对 Claude 说，给我一个“像旧时代文本网站一样无聊”的 Unicode 组件库。Claude 交出的东西：链接是经典 0000FF 蓝，点过的变紫，侧栏是一棵可折叠的 Unicode 树，展开按钮就是 [+] 和 [-]。玩家盯着屏幕，表情像收到一台还能跑的旧收音机。\n\n第二格：同事路过，看见这棵小树和 Unicode 数据表，皱眉问：“你怎么不做圆角侧栏配大橙色左边框？”玩家摊手：它小、快、能用，而且居然是响应式的。同事摇头走开，嘴里念着“发光、徽章、暗色模式”。\n\n第三格：同事的报表应用上线，紫橙发光、徽章满屏、每个标签页和卡片都塞一大段解释文字，没人愿意读。他 frustration 地追问为什么大家不用。玩家看着那排“左指甲”边框，默默把自己的无聊工具继续铺进办公室。\n\n第四格：玩家发现同事每个应用都挂着 changelog 页，点开一看，里面是 Claude 的 changelog。玩家表情微妙：不是工具无聊，是有人把 Claude 的更新日志当产品说明书贴到了每个角落。同事还在等用户读那些字。\n\n原始线索：https://news.ycombinator.com/item?id=50872969",
+  "tags": [
+    "Claude",
+    "Unicode",
+    "极简UI",
+    "同事反差",
+    "changelog"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50872969",
+      "url": "https://news.ycombinator.com/item?id=50872969"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-13",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
