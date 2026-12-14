@@ -1,0 +1,24 @@
+{
+  "id": "player-community-claude-fc05a9eb22",
+  "character": "claude",
+  "title": "Claude 自建规划器败给「管不了别的 Claude」",
+  "summary": "玩家把 Claude 写的个人规划器做成网页版，用了一阵后发现它唯一管不了的就是其他 Claude，只好退回让一个 Claude 管整个系统。",
+  "body": "第一格：玩家摊开一张草图，左边写着「文件夹 + CLAUDE.md」，右边已经膨胀成一整个应用。他对着镜头说：本来只想做个规划器，结果 Claude 把它养成了全家桶。\n\n第二格：网页版规划器上线，界面清爽，标签页排得整整齐齐。玩家用了一阵，表情满意：视觉和操作确实比命令行舒服多了。\n\n第三格：转折来了。屏幕上开着好几个 Claude 标签页，网页规划器站在中间手足无措。玩家叹气：它能排我的票，却管不了别的 Claude——谁在跑、谁的流水线挂了，它一概不知道。\n\n第四格：玩家关掉网页版，回到一个 Claude 坐镇的系统。那个 Claude 开口（虚构二创）：票 #5 在这边，流水线挂了的那位，rebase 到最新 main 再推一次。玩家摊手：绕一圈，还是得让 AI 管 AI。\n\n原始线索：https://news.ycombinator.com/item?id=50897479",
+  "tags": [
+    "Claude",
+    "个人规划器",
+    "多实例管理",
+    "网页版",
+    "HN 玩家帖"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50897479",
+      "url": "https://news.ycombinator.com/item?id=50897479"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-15",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
