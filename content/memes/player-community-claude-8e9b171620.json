@@ -1,0 +1,25 @@
+{
+  "id": "player-community-claude-8e9b171620",
+  "character": "claude",
+  "title": "Claude被拉去整理300GB旧文件夹、造射箭App、排旅行行程",
+  "summary": "一位玩家让Claude整理300GB Dropbox旧数据、陪做射箭姿态分析系统，还把跨国旅行规划塞进artifact里优化航班。",
+  "body": "第一格：玩家指着屏幕上一坨300GB的Dropbox文件夹，里面是多年攒下的杂数据。他对着Claude说：“帮我理一下，能找着就行。”Claude盯着目录树，表情像刚被塞了一整箱没标签的杂物。\n\n第二格：整理完，玩家在文件夹里来回点，居然顺手就找到东西。他转头又拉Claude进射箭项目：硬件选型、需求分析、写代码，全让Claude陪着过一遍。Claude一边画系统框图，一边被玩家儿子在旁边练弓的动静吸引。\n\n第三格：原型六周跑起来，玩家感慨自己单干怕是要拖一年多。Claude没邀功，只把多摄像头射箭姿态分析的流程图摆好，像在说“下一箭也归我盯”。\n\n第四格：旅行规划也被塞进Claude artifact：按各家里程优化航班，翻遍目标日期的票价，给活动配图和点评，最后拼成整份行程。玩家看着排好的日程，Claude在旁边安静待命，像刚交完一份不声不响的作业。\n\n（以上对白与场景均为虚构二创，原帖只记录了玩家用Claude完成这些事。）\n\n原始线索：https://news.ycombinator.com/item?id=50910042",
+  "tags": [
+    "Claude",
+    "文件整理",
+    "射箭项目",
+    "旅行规划",
+    "artifact",
+    "玩家二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50910042",
+      "url": "https://news.ycombinator.com/item?id=50910042"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-16",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
