@@ -49,18 +49,20 @@ class CommunityTests(unittest.TestCase):
                 self.assertLessEqual(get.call_count, 36)
                 reddit_calls=[c for c in get.call_args_list if 'reddit.com/search' in c.args[0]]
                 self.assertEqual(len(reddit_calls), 1)
-    def test_daily_target_ten_verified_receipts_only(self):
+    def test_daily_site_target_is_soft_and_roles_have_no_individual_goal(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)
             stamp=dt.datetime.now(dt.timezone.utc).isoformat()
-            entries=[{'id':str(i),'character':'gpt'} for i in range(9)]
+            entries=[{'id':str(i),'character':c} for i,c in enumerate(('gpt','claude','kimi'))]
             (p/'pipeline.json').write_text(json.dumps({'stage':'live','verified_at':stamp,'entries':entries}))
             cov=daily_plan.write_coverage(p,[])
-            self.assertEqual(cov['target_per_character'],10)
-            self.assertNotEqual(cov['characters']['gpt']['status'],'complete')
-            entries.append({'id':'9','character':'gpt'})
+            self.assertEqual((cov['scope'], cov['target'], cov['hard_limit']), ('site', 3, 8))
+            self.assertEqual((cov['status'],cov['live'],cov['remaining']), ('target_met',3,5))
+            self.assertEqual(cov['target_per_character'],0)
+            self.assertEqual(cov['characters']['gpt']['shortfall'],0)
+            entries.append({'id':'4','character':'gpt'})
             (p/'pipeline.json').write_text(json.dumps({'stage':'live','verified_at':stamp,'entries':entries}))
-            self.assertEqual(daily_plan.write_coverage(p,[])['characters']['gpt']['status'],'complete')
+            self.assertEqual(daily_plan.write_coverage(p,[])['characters']['gpt']['status'],'at_limit')
     def test_duplicate_story_url_does_not_fill_two_slots(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)
@@ -99,6 +101,10 @@ class StoryQueriesTest(unittest.TestCase):
             self.assertTrue(all(r['story_terms']==['I asked','回复'] for r in state['characters'].values()))
             self.assertEqual(sum('I+asked' in u for u in seen),14)
             self.assertTrue(all('search_by_date' in u for u in seen if 'hn.algolia' in u))
+            hn = [u for u in seen if 'hn.algolia' in u]
+            self.assertEqual(len(hn),14)
+            self.assertTrue(all('hitsPerPage=8' in url and 'numericFilters=' in url for url in hn))
+            self.assertEqual(sum('sov2ex.com' in u for u in seen),28)
 
 class SourceIdentityDateTest(unittest.TestCase):
     def test_ambiguous_doubao_nickname_never_passes(self):

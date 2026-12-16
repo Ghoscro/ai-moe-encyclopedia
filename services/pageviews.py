@@ -1,7 +1,13 @@
-"""First-party aggregate pageviews; stdlib only, HTTP over a local Unix socket."""
+"""First-party pageviews and daily reading totals over a local Unix socket.
+
+Operators can query SELECT * FROM reading_daily ORDER BY day DESC LIMIT 30
+with sqlite3 -readonly. Columns count sessions, including share_success (the
+union of copied and shared). The public API never exposes reading totals.
+"""
 import argparse
 import contextlib
 import datetime as dt
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,6 +23,31 @@ ORIGIN = 'https://aiher.ai'
 EVENT = re.compile(r'^[a-f0-9-]{36}$')
 PATH = re.compile(r'^/(?:[a-z0-9-]+/)*$')
 MAX_EVENTS = 50000
+SESSION = re.compile(r'[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}')
+CRAWLER = re.compile(r'bot|spider|crawler|slurp|headless|lighthouse|playwright|puppeteer|'
+                     r'phantomjs|selenium|curl/|wget/|python-requests|python-urllib', re.I)
+FUNNEL = ('fresh_seen', 'fresh_clicked', 'fresh_opened', 'second_opened')
+METRICS = ('history_available', 'returning_7d', *FUNNEL, 'copied', 'shared')
+# Only append to this tuple. Each index is a bit position in today's dedup table.
+COLUMNS = ('sessions', *METRICS, 'share_success')
+
+
+def beijing_day(stamp):
+    return dt.datetime.fromtimestamp(stamp, TZ).date().isoformat()
+
+
+def reading_mask(metrics):
+    """Snapshots may arrive out of order, but must contain all preceding steps."""
+    if (not isinstance(metrics, list) or len(metrics) > len(METRICS)
+            or any(key not in METRICS for key in metrics) or len(set(metrics)) != len(metrics)):
+        raise ValueError('Invalid metrics')
+    for steps in (FUNNEL, ('history_available', 'returning_7d')):
+        if any(step in metrics and previous not in metrics for previous, step in zip(steps, steps[1:])):
+            raise ValueError('Missing prerequisite')
+    flags = {'sessions', *metrics}
+    if 'copied' in flags or 'shared' in flags:
+        flags.add('share_success')
+    return sum(1 << i for i, key in enumerate(COLUMNS) if key in flags)
 
 
 class Store:
@@ -30,7 +61,15 @@ class Store:
                 CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY, path TEXT NOT NULL, ts INTEGER NOT NULL);
                 CREATE INDEX IF NOT EXISTS events_ts ON events(ts);
                 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS reading_daily(
+                    day TEXT PRIMARY KEY, sessions INTEGER NOT NULL, history_available INTEGER NOT NULL,
+                    returning_7d INTEGER NOT NULL, fresh_seen INTEGER NOT NULL, fresh_clicked INTEGER NOT NULL,
+                    fresh_opened INTEGER NOT NULL, second_opened INTEGER NOT NULL, copied INTEGER NOT NULL,
+                    shared INTEGER NOT NULL, share_success INTEGER NOT NULL);
+                CREATE TABLE IF NOT EXISTS reading_seen(
+                    day TEXT, token BLOB, mask INTEGER NOT NULL, PRIMARY KEY(day,token)) WITHOUT ROWID;
             ''')
+            db.execute('DELETE FROM reading_seen WHERE day < ?', (beijing_day(time.time()),))
             db.execute('INSERT OR IGNORE INTO meta VALUES (?,?)',
                        ('started_at', dt.datetime.now(TZ).isoformat()))
 
@@ -51,7 +90,7 @@ class Store:
         return root in target.parents and target.is_file()
 
     def stats(self, db, path, stamp):
-        day = dt.datetime.fromtimestamp(stamp, TZ).date().isoformat()
+        day = beijing_day(stamp)
         total, today, page = db.execute('''SELECT COALESCE(SUM(n),0),
             COALESCE(SUM(CASE WHEN day=? THEN n ELSE 0 END),0),
             COALESCE(SUM(CASE WHEN path=? THEN n ELSE 0 END),0) FROM counts''', (day,path)).fetchone()
@@ -65,9 +104,10 @@ class Store:
 
     def record(self, path, event, stamp=None):
         stamp = time.time() if stamp is None else stamp
-        day = dt.datetime.fromtimestamp(stamp, TZ).date().isoformat()
+        day = beijing_day(stamp)
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
+            db.execute('DELETE FROM reading_seen WHERE day < ?', (day,))
             db.execute('DELETE FROM events WHERE ts < ?', (int(stamp)-86400,))
             old = db.execute('SELECT path FROM events WHERE id=?', (event,)).fetchone()
             if old and old[0] != path:
@@ -80,6 +120,35 @@ class Store:
                     ON CONFLICT(day,path) DO UPDATE SET n=n+1''', (day,path))
             result = self.stats(db,path,stamp)
         return result
+
+    def record_reading(self, session, day, metrics, stamp=None):
+        # Only the tab knows the story ids. There is no link to a PV, URL or visit time.
+        if not isinstance(session, str) or not SESSION.fullmatch(session) or not isinstance(day, str):
+            raise ValueError('Invalid session or day')
+        mask = reading_mask(metrics)
+        with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            # Validate after acquiring the write lock, including across midnight.
+            if day != beijing_day(time.time() if stamp is None else stamp):
+                raise ValueError('Invalid day')
+            token = hashlib.sha256((day + session).encode('ascii')).digest()
+            db.execute('DELETE FROM reading_seen WHERE day < ?', (day,))
+            old = db.execute('SELECT mask FROM reading_seen WHERE day=? AND token=?', (day, token)).fetchone()
+            if not old:
+                daily = db.execute('SELECT sessions FROM reading_daily WHERE day=?', (day,)).fetchone()
+                if daily and daily[0] >= MAX_EVENTS:
+                    raise OverflowError('Daily session capacity reached')
+            added = mask & ~(old[0] if old else 0)
+            if not added:
+                return
+            db.execute('''INSERT INTO reading_seen VALUES (?,?,?)
+                ON CONFLICT(day,token) DO UPDATE SET mask=mask | excluded.mask''', (day, token, mask))
+            # Column names come exclusively from the fixed schema above.
+            updates = ','.join(f'{key}={key}+excluded.{key}' for key in COLUMNS)
+            values = [int(bool(added & (1 << i))) for i in range(len(COLUMNS))]
+            db.execute(f'''INSERT INTO reading_daily(day,{','.join(COLUMNS)})
+                VALUES (?,{','.join('?' for _ in COLUMNS)})
+                ON CONFLICT(day) DO UPDATE SET {updates}''', (day, *values))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -108,6 +177,8 @@ class Handler(BaseHTTPRequestHandler):
             if url.path != '/api/stats':
                 return self.reply(404, {'error':'not_found'})
             if write:
+                if url.query:
+                    return self.reply(400, {'error':'query'})
                 if self.headers.get('Origin') != ORIGIN:
                     return self.reply(403, {'error':'origin'})
                 if self.headers.get('Content-Type','').split(';')[0].strip() != 'application/json':
@@ -115,9 +186,14 @@ class Handler(BaseHTTPRequestHandler):
                 length = int(self.headers.get('Content-Length','0'))
                 if not 0 < length <= 1024 or self.headers.get('Transfer-Encoding'):
                     return self.reply(413, {'error':'size'})
-                if re.search(r'bot|spider|crawler|slurp',self.headers.get('User-Agent',''),re.I):
+                if self.headers.get('DNT') == '1' or self.headers.get('Sec-GPC') == '1':
+                    return self.reply(403, {'error':'opt_out'})
+                if CRAWLER.search(self.headers.get('User-Agent','')):
                     return self.reply(403, {'error':'crawler'})
                 value = json.loads(self.rfile.read(length))
+                if isinstance(value,dict) and set(value) == {'session','day','metrics'}:
+                    self.server.store.record_reading(**value)
+                    return self.reply(200, {'ok':True})
                 if not isinstance(value,dict) or set(value) != {'path','event'}:
                     return self.reply(400, {'error':'payload'})
                 path, event = value['path'], value['event']

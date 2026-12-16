@@ -212,9 +212,11 @@ class SchedulingTest(unittest.TestCase):
                     mock.patch.object(sys,'argv',['pipeline.py']), \
                     mock.patch.object(pipeline.intake,'_load_dotenv'), \
                     mock.patch.object(pipeline.community,'discover') as discover, \
+                    mock.patch.object(pipeline.bilibili_source,'discover') as videos, \
                     mock.patch.object(pipeline,'prepare') as prepare:
                 pipeline.main()
                 discover.assert_called_once()
+                videos.assert_called_once()
                 prepare.assert_not_called()
 
     def test_empty_queue_resumes_hourly_live_keeps_publication_cap(self):

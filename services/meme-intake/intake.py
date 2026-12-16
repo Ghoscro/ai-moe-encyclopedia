@@ -43,6 +43,7 @@ sys.path.insert(0, str(ROOT / 'tools'))     # build.py is the single schema sour
 import db as store_mod          # noqa: E402
 import radar                    # noqa: E402
 import llm as llm_mod           # noqa: E402
+import origin
 from sources import (AIHotSource, EditorialSource,  # noqa: E402
                      BaiduHotSource, DouyinHotSource,
                      GcoresRSSSource, SspaiRSSSource, SimonOriginalRSSSource)
@@ -214,6 +215,8 @@ def cmd_run(args):
             fetched += len(items)
             for item in items:
                 if not item.get('url') or not item.get('title'):
+                    continue
+                if getattr(args, 'originals_only', False) and origin.early_issue(item):
                     continue
                 fp = store_mod.fingerprint(item['source'], item['url'])
                 if store.get(fp) or store.is_published(fp) or store.has_url(item['url']):

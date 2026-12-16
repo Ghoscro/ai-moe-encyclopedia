@@ -35,7 +35,7 @@ def command(*args):
         # Offline tests must never inherit the production model, DB or receipt paths.
         child_env = {k: v for k, v in child_env.items() if not k.startswith('MEME_')}
     result = subprocess.run(args, cwd=ROOT, env=child_env, capture_output=True, text=True,
-                            encoding='utf-8', timeout=300)
+                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), encoding='utf-8', timeout=300)
     if result.returncode:
         raise RuntimeError(f'{args[0]} {args[1]} failed: {result.stderr[-1000:]}')
     return result.stdout.strip()
@@ -77,11 +77,61 @@ def collection_due(last_run):
 
 
 def receipt_cooldown(receipt):
-    # Empty editorial batches must not stall the remaining queue for a day.
-    return 600  # bounded batches; verified daily quotas prevent dominance
+    return 600
+
+
+def daily_diagnostics(served):
+    return {'daily_target': daily_plan.TARGET, 'daily_hard_limit': daily_plan.HARD_LIMIT,
+            'daily_live_total': sum(served.values()), 'daily_live': served}
+
+
+def within_limits(runtime, entries):
+    """Check again on resume and before merge, including plans spanning midnight."""
+    counts = daily_plan.live_counts(runtime)
+    roles = {item['character'] for item in entries}
+    return (len(entries) == len(roles) and len(entries) + sum(counts.values()) <= daily_plan.HARD_LIMIT
+            and all(c in counts and counts[c] < daily_plan.CHARACTER_LIMIT for c in roles))
+
+
+def record_issue(store, row, card, exc, digest):
+    card['origin_status'] = exc.reason
+    card['origin_retry_after'] = time.time() + 3600 if exc.temporary else 0
+    card['origin_blocked_for'] = None if exc.temporary else digest
+    store.update_draft(row['fp'], json.dumps(card, ensure_ascii=False))
+
+
+def verified_origin(store, row, card, claim, used_sources):
+    evidence = card.get('origin')
+    if not (isinstance(evidence, dict) and evidence.get('version') == origin.VERSION
+            and evidence.get('discovery_url', evidence.get('url')) == row['url']
+            and evidence.get('url') in origin.source_urls(row, claim)):
+        evidence = origin.resolve(row, claim, strict=True)
+    if not evidence:
+        raise origin.EvidenceError('fetch_failed', temporary=True)
+    if db.canonical_url(evidence['url']) in used_sources:
+        raise origin.EvidenceError('duplicate_original')
+    if origin.self_reference(evidence.get('author'), evidence['text']):
+        raise origin.EvidenceError('self_reference')
+    if not origin.has_quote(*evidence.get('quote_fields', [evidence['text']])):
+        raise origin.EvidenceError('no_quotable_text')
+    if card.get('origin') != evidence or card.get('origin_status') != 'verified':
+        card.update(origin=evidence, origin_status='verified', origin_retry_after=0, origin_blocked_for=None)
+        store.update_draft(row['fp'], json.dumps(card, ensure_ascii=False))
+    return evidence
 
 
 def prepare(args, receipt_path):
+    runtime = receipt_path.parent
+    history = list(daily_plan.verified_entries(runtime))
+    served = daily_plan.live_counts(runtime, history=history)
+    limit = daily_plan.batch_limit(served, args.limit)
+    if not limit:
+        with db.Store() as store:
+            daily_plan.write_coverage(runtime, store.pending_counts(), history=history)
+        save(receipt_path, {'stage': 'empty', 'created_at': db.now_iso(), 'entries': [],
+                            'diagnostics': dict(daily_diagnostics(served), reason='daily_hard_limit')})
+        print('Site daily limit reached. No new publication.')
+        return None
     if command('git', 'status', '--porcelain') and not args.prepare_only:
         raise RuntimeError('Automation checkout is dirty; preserve edits and stop')
     if not args.prepare_only:
@@ -91,44 +141,81 @@ def prepare(args, receipt_path):
     with db.Store() as store:
         collect = collection_due(store.last_run())
     if collect:
-        intake.cmd_run(SimpleNamespace(mode='all', window='7d', threshold=30, llm_limit=0))
+        intake.cmd_run(SimpleNamespace(mode='all', window='7d', threshold=30, llm_limit=0, originals_only=True))
     if not llm.is_configured():
         raise RuntimeError('LLM configuration missing; collection kept, publication stopped')
     model = llm.MemeLLM()
     chosen = []
     with db.Store() as store:
-        served = daily_plan.live_counts(receipt_path.parent)
-        community.discover(store, receipt_path.parent, served, daily_plan.TARGET)
-        bilibili_source.discover(store, receipt_path.parent, served, daily_plan.TARGET)
-        daily_plan.discover_archives(store, receipt_path.parent)
+        bilibili_source.discover(store, runtime, served, history=history)
+        community.discover(store, runtime, served)
+        daily_plan.discover_archives(store, runtime, counts=served)
         all_rows = [row for character in daily_plan.ROSTER
-                    for row in store.list(status='pending', min_score=30, limit=300, character=character)]
-        daily_plan.write_coverage(receipt_path.parent, all_rows)
-        rows = [r for r in all_rows if r.get('character') in daily_plan.ROSTER and served[r['character']] < daily_plan.TARGET]
-        rows = editorial.balanced_candidates(rows)
-        # Stable sort preserves newest-first within each role; underserved families go first.
-        rows.sort(key=lambda row: served.get(row.get('character'), 0))
-        limit = min(args.limit, 14)
+                    for row in store.review_queue(character)]
+        daily_plan.write_coverage(runtime, store.pending_counts(), history=history)
+        extra = sum(served.values()) >= daily_plan.TARGET
+        recent = time.time() - 7 * 86400
+        hn_cutoff = time.time() - 30 * 86400
+        rows = editorial.balanced_candidates(
+            (r for r in all_rows if served[r['character']] < daily_plan.CHARACTER_LIMIT
+             and (not r['url'].startswith('https://news.ycombinator.com/')
+                  or editorial.source_timestamp(r) >= hn_cutoff)
+             and (not extra or editorial.source_timestamp(r) >= recent)), served)
+        used_sources = {db.canonical_url(e['url']) for e in history if e.get('url')}
+        used_sources.update(db.canonical_url(s['url']) for file in intake.MEMES_DIR.glob('*.json')
+                            for s in json.loads(file.read_text(encoding='utf-8')).get('sources', []) if s.get('url'))
         batch_started = time.monotonic()
         used_characters = set()
-        selections = written = rejected = origin_checks = 0
+        selections = written = rejected = origin_checks = hn_checks = preflights = 0
+        early_rejections = {}
         origin_unavailable = origin_rejected = 0
         for row in rows:
-            if time.monotonic() - batch_started > 600:
+            if time.monotonic() - batch_started > 600 or len(chosen) >= limit:
                 break
             discovery_row = row
-            row = origin.selection_input(row)
-            if len(chosen) >= limit:
-                break
             if row.get('character') in used_characters:
                 continue
+            row = origin.selection_input(row)
             card = intake._load_card(row)
             selection_hash = hashlib.sha256(json.dumps({'version': editorial.VERSION, 'input_version': origin.VERSION,
+                'links': origin.source_urls(discovery_row, False),
                 'source': {k: row.get(k, '') for k in ('title', 'summary', 'url', 'character', 'published_at')}},
                 sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            if card.get('origin_blocked_for') == selection_hash or time.time() < card.get('origin_retry_after', 0):
+                continue
+            if card.get('selection_hash') == selection_hash and not editorial.discovery_passes(card.get('selection'), row):
+                rejected += 1
+                continue
+            problem = origin.early_issue(discovery_row)
+            if not problem and db.canonical_url(row['url']) in used_sources:
+                problem = 'duplicate_original'
+            if problem:
+                early_rejections[problem] = early_rejections.get(problem, 0) + 1
+                record_issue(store, row, card, origin.EvidenceError(problem), selection_hash)
+                continue
             if card.get('selection_hash') != selection_hash:
-                if selections >= 42:
+                if selections >= (4 if extra else 12):
                     continue
+                if row['url'].startswith('https://news.ycombinator.com/'):
+                    if hn_checks >= 1:
+                        continue
+                    hn_checks += 1
+                # Never pay for model selection on a missing post or image-only
+                # thread. Index text still has to pass its own discovery gate.
+                if community.supported(row['url']) or bilibili_source.video_id(row['url']):
+                    if preflights >= (6 if extra else 16):
+                        continue
+                    preflights += 1
+                    try:
+                        primary = verified_origin(store, discovery_row, card, True, used_sources)
+                    except origin.EvidenceError as exc:
+                        early_rejections[exc.reason] = early_rejections.get(exc.reason, 0) + 1
+                        origin_unavailable += int(exc.temporary)
+                        origin_rejected += int(not exc.temporary)
+                        record_issue(store, row, card, exc, selection_hash)
+                        continue
+                    if extra and editorial.source_timestamp(primary) < recent:
+                        continue
                 selections += 1
                 card['selection'] = model.select(row)
                 if card['selection']:
@@ -138,24 +225,24 @@ def prepare(args, receipt_path):
                 rejected += 1
                 continue
             # Aggregator summaries are discovery hints, never the factual basis.
-            evidence = card.get('origin')
-            if not (isinstance(evidence, dict) and evidence.get('version') == origin.VERSION
-                    and evidence.get('discovery_url', evidence.get('url')) == row['url']):
-                if time.time() < card.get('origin_retry_after', 0):
-                    continue
-                evidence = origin.resolve(discovery_row, card['selection'].get('original_source') is True)
-                card['origin_retry_after'] = 0 if evidence else time.time() + 3600
-                card['origin'] = evidence
-                store.update_draft(row['fp'], json.dumps(card, ensure_ascii=False))
-            if not evidence:
-                origin_unavailable += 1
-                card['origin_status'] = ('fetch_failed' if origin.allowed(row['url']) else 'unsupported_host')
-                store.update_draft(row['fp'], json.dumps(card, ensure_ascii=False))
+            claim = card['selection'].get('original_source') is True and origin.allowed(row['url'])
+            try:
+                evidence = verified_origin(store, discovery_row, card, claim, used_sources)
+            except origin.EvidenceError as exc:
+                if exc.temporary:
+                    origin_unavailable += 1
+                else:
+                    origin_rejected += 1
+                record_issue(store, row, card, exc, selection_hash)
                 continue
-            row = origin.selection_input(dict(row, published_at=evidence.get('published_at') or row.get('published_at', ''), url=evidence['url'], title='Original source: ' + evidence['url'], summary=evidence['text']))
+            row = origin.selection_input(dict(row, published_at=evidence.get('published_at') or row.get('published_at', ''),
+                url=evidence['url'], title=evidence.get('title') or 'Original source: ' + evidence['url'],
+                summary=evidence['text'], quote_fields=evidence.get('quote_fields', [origin.plain_text(evidence['text'])])))
+            if extra and editorial.source_timestamp(evidence) < recent:
+                continue
             origin_selection_hash = editorial.VERSION + ':' + evidence['sha256']
             if card.get('origin_selection_hash') != origin_selection_hash:
-                if origin_checks >= 28:
+                if origin_checks >= (2 if extra else 6):
                     continue
                 origin_checks += 1
                 card['origin_selection'] = model.select(row)
@@ -197,7 +284,7 @@ def prepare(args, receipt_path):
             if card.get('review_approved') is not True:
                 continue
             if draft.get('character') != row.get('character'):
-                continue  # one model cannot fill another model's daily slot
+                continue  # never transfer one model's story to another
             entry_id = intake._auto_id(row)
             entry = intake._merge_llm(intake._entry_from_card(row, card, entry_id), row, card)
             entry['kind'] = 'original'  # generated dialogue is fictional, not an observed event
@@ -206,10 +293,12 @@ def prepare(args, receipt_path):
             if row.get('source', '').startswith('author-archive-'):
                 entry['date'] = editorial.source_date(row['published_at'])
                 entry['editor_note'] += ' 经典素材新编；日期为原文发布日期，非今日事件。'
+            entry['collected_at'] = db.now_iso()
             reason = intake._prewrite_checks(entry, entry_id)
             if reason or entry['character'] in used_characters:
                 continue
             used_characters.add(entry['character'])
+            used_sources.add(db.canonical_url(row['url']))
             chosen.append({'fp': row['fp'], 'id': entry_id, 'character': entry['character'],
                            'url': row['url'], 'entry': entry})
         diagnostics = {'collected_this_batch': collect, 'candidates_considered': len(rows),
@@ -219,7 +308,8 @@ def prepare(args, receipt_path):
                        'last_collection_at': (store.last_run() or {}).get('finished_at'),
                        'policy_version': editorial.VERSION,
                        'next_editorial_after_seconds': 600,
-                       'daily_target': daily_plan.TARGET, 'daily_live': served}
+                       'early_rejections': early_rejections, 'hn_checks': hn_checks,
+                       **daily_diagnostics(served)}
     if not chosen:
         save(receipt_path, {'stage': 'empty', 'created_at': db.now_iso(), 'entries': [],
                             'diagnostics': diagnostics})
@@ -233,6 +323,9 @@ def prepare(args, receipt_path):
 
 def advance(receipt, path, prepare_only=False):
     if receipt['stage'] == 'planned':
+        if not within_limits(path.parent, receipt['entries']):
+            print('Saved plan exceeds available daily slots. Resume after rollover.')
+            return
         with db.Store() as store:
             for item in receipt['entries']:
                 intake._write_entry(store, store.get(item['fp']), item['entry'], item['id'])
@@ -285,6 +378,9 @@ def advance(receipt, path, prepare_only=False):
         if info['state'] == 'CLOSED':
             raise RuntimeError('Publication PR was closed without merge')
         if info['state'] != 'MERGED':
+            if not within_limits(path.parent, receipt['entries']):
+                print('Daily slots unavailable. Keep the PR open until rollover.')
+                return
             checks = info.get('statusCheckRollup') or []
             required = [c for c in checks if c.get('name') == 'Content validation']
             if not required or any(c.get('conclusion') != 'SUCCESS' for c in required):
@@ -315,14 +411,14 @@ def advance(receipt, path, prepare_only=False):
         receipt['verified_at'] = db.now_iso()
         save(path, receipt)
         with db.Store() as store:
-            daily_plan.write_coverage(path.parent, store.list(status='pending', limit=2000))
+            daily_plan.write_coverage(path.parent, store.pending_counts())
         print('Public deployment verified: ' + receipt['merge_commit'])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prepare-only', action='store_true')
-    parser.add_argument('--limit', type=int, default=14)
+    parser.add_argument('--limit', type=int, default=daily_plan.BATCH_LIMIT)
     parser.add_argument('--env-file')
     parser.add_argument('--database')
     parser.add_argument('--log', action='store_true')
@@ -348,9 +444,11 @@ def main():
             if time.time() < receipt.get('retry_after', 0):
                 # Keep public discovery running while the editorial provider is unavailable.
                 with db.Store() as store:
-                    community.discover(store, path.parent, daily_plan.live_counts(path.parent), daily_plan.TARGET)
-                    bilibili_source.discover(store, path.parent, daily_plan.live_counts(path.parent), daily_plan.TARGET)
-                    daily_plan.write_coverage(path.parent, store.list(status='pending', limit=10000))
+                    history = list(daily_plan.verified_entries(path.parent))
+                    counts = daily_plan.live_counts(path.parent, history=history)
+                    bilibili_source.discover(store, path.parent, counts, history=history)
+                    community.discover(store, path.parent, counts)
+                    daily_plan.write_coverage(path.parent, store.pending_counts(), history=history)
                 print('Editorial provider backoff; public source discovery continues.')
                 return
             save(path.with_name('release-model-error-' + receipt['created_at'].replace(':', '-') + '.json'), receipt)
@@ -359,7 +457,7 @@ def main():
             # Keep immutable receipts; next cycle is paced independently from resume attempts.
             age = time.time() - path.stat().st_mtime
             if age < receipt_cooldown(receipt):
-                print('Editorial cooldown; per-character daily quotas apply.')
+                print('Editorial cooldown; site-wide daily limit applies.')
                 return
             save(path.with_name('release-' + receipt.get('merge_commit', receipt['created_at'].replace(':', '-'))[:24] + '.json'), receipt)
             receipt = None
@@ -370,8 +468,7 @@ def main():
                 save(path, {'stage': 'model_unavailable', 'created_at': db.now_iso(), 'entries': [],
                             'retry_after': time.time() + exc.retry_seconds,
                             'diagnostics': {'operational_error': exc.category, 'http_status': exc.status,
-                                            'daily_target': daily_plan.TARGET,
-                                            'daily_live': daily_plan.live_counts(path.parent)}})
+                                            **daily_diagnostics(daily_plan.live_counts(path.parent))}})
                 print('Editorial provider unavailable: ' + exc.category)
                 raise SystemExit(2)
         if receipt:

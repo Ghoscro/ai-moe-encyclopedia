@@ -65,23 +65,25 @@ class EditorialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {'MEME_INTAKE_DB':str(Path(tmp)/'queue.db')}):
             with db.Store() as store:
                 for i, character in enumerate(['gpt','gpt','claude','doubao','kimi']):
-                    store.add_candidate(dict(self.item, fp=str(i)*40, source='fixture', url=f'https://example.com/{i}', character=character, meme_score=99-i, draft=json.dumps({'llm_entry':dict(self.draft,character=character)})))
+                    store.add_candidate(dict(self.item, fp=str(i)*40, source='fixture', url=f'https://simonwillison.net/synthetic/{i}', character=character, meme_score=99-i, draft=json.dumps({'llm_entry':dict(self.draft,character=character)})))
             model=mock.Mock()
             model.select.return_value=self.selection
             model.review_report.return_value=self.report
             model.draft.side_effect=lambda row: dict(self.draft,character=row.get('character'))
-            with mock.patch.object(pipeline.origin,'fetch',side_effect=lambda url: {'version':pipeline.origin.VERSION,'url':url,'text':self.item['summary'],'sha256':'fixture'}), mock.patch.object(pipeline,'command',return_value=''), mock.patch.object(pipeline.intake,'cmd_run'), mock.patch.object(pipeline.llm,'is_configured',return_value=True), mock.patch.object(pipeline.llm,'MemeLLM',return_value=model), mock.patch.object(pipeline.llm,'valid_draft',side_effect=lambda d: bool(d)), mock.patch.object(pipeline.intake,'_entry_from_card',return_value={}), mock.patch.object(pipeline.intake,'_merge_llm',side_effect=lambda base,row,card: {'character':row['character']}), mock.patch.object(pipeline.intake,'_prewrite_checks',return_value=None):
+            with mock.patch.object(pipeline.origin,'fetch',side_effect=lambda url, **kwargs: {'version':pipeline.origin.VERSION,'url':url,'text':self.item['summary'],'sha256':'fixture'}), mock.patch.object(pipeline,'command',return_value=''), mock.patch.object(pipeline.intake,'cmd_run'), mock.patch.object(pipeline.llm,'is_configured',return_value=True), mock.patch.object(pipeline.llm,'MemeLLM',return_value=model), mock.patch.object(pipeline.llm,'valid_draft',side_effect=lambda d: bool(d)), mock.patch.object(pipeline.intake,'_entry_from_card',return_value={}), mock.patch.object(pipeline.intake,'_merge_llm',side_effect=lambda base,row,card: {'character':row['character']}), mock.patch.object(pipeline.intake,'_prewrite_checks',return_value=None):
                 result=pipeline.prepare(SimpleNamespace(prepare_only=True,limit=5),Path(tmp)/'receipt.json')
-            self.assertCountEqual([e['character'] for e in result['entries']], ['gpt','claude','doubao','kimi'])
-            self.assertEqual(model.review_report.call_count,4)
+            self.assertCountEqual([e['character'] for e in result['entries']], ['gpt','claude','doubao'])
+            self.assertEqual(model.review_report.call_count,3)
+            for item in result['entries']:
+                self.assertTrue(item['entry']['collected_at'].endswith('+00:00'))
 
     def test_high_score_news_does_not_reach_writer(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ,{'MEME_INTAKE_DB':str(Path(tmp)/'queue.db')}):
             with db.Store() as store:
-                store.add_candidate({'fp':'a'*40,'source':'fixture','url':'https://example.com/news','character':'gpt','title':'模型发布428B参数','summary':'只发布参数和下载地址','meme_score':99,'draft':'{}'})
+                store.add_candidate({'fp':'a'*40,'source':'fixture','url':'https://simonwillison.net/news/','character':'gpt','title':'模型发布428B参数','summary':'只发布参数和下载地址','meme_score':99,'draft':'{}'})
             model=mock.Mock()
             model.select.return_value={'eligible':False,'source_type':'ordinary_news','reason':'只有参数发布，无具体笑点'}
-            with mock.patch.object(pipeline.origin,'fetch',side_effect=lambda url: {'version':pipeline.origin.VERSION,'url':url,'text':self.item['summary'],'sha256':'fixture'}), mock.patch.object(pipeline,'command',return_value=''), mock.patch.object(pipeline.intake,'cmd_run'), mock.patch.object(pipeline.llm,'is_configured',return_value=True), mock.patch.object(pipeline.llm,'MemeLLM',return_value=model):
+            with mock.patch.object(pipeline.origin,'fetch',side_effect=lambda url, **kwargs: {'version':pipeline.origin.VERSION,'url':url,'text':self.item['summary'],'sha256':'fixture'}), mock.patch.object(pipeline,'command',return_value=''), mock.patch.object(pipeline.intake,'cmd_run'), mock.patch.object(pipeline.llm,'is_configured',return_value=True), mock.patch.object(pipeline.llm,'MemeLLM',return_value=model):
                 result=pipeline.prepare(SimpleNamespace(prepare_only=True,limit=3),Path(tmp)/'receipt.json')
             self.assertIsNone(result)
             model.draft.assert_not_called()
