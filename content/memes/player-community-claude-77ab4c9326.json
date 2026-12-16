@@ -1,0 +1,24 @@
+{
+  "id": "player-community-claude-77ab4c9326",
+  "character": "claude",
+  "title": "Claude 一周灌满 200 条 backlog，团队连夜改习惯",
+  "summary": "一线业务玩家吐槽：把 Claude 接进 Jira 让它拆 backlog，一周后看板被 200 条故事撑爆，从此“这是 Claude 做的”成了公司里最尴尬的一句话。",
+  "body": "第一格：玩家把高层设计丢给 Claude，一句“帮我拆成 story backlog 并加到看板上”，Claude 点头接下，尾巴摇得像刚领到骨头。\n\n第二格：一周后看板刷新，200 条故事哗地涌出来，像鱼灾一样挤满每一列。玩家端着咖啡站在屏幕前，表情从“不错”滑到“这啥”。\n\n第三格：会议室里有人指着一条离谱需求说“抱歉，这是 Claude 做的”，全场安静半秒，然后集体低头假装看笔记本。这句话从此成了公司里最不想说出口的台词。\n\n第四格：团队连夜改习惯，把 Claude 挪去收会议记录和跟进项，白板、Miro 讨论重新变成主角。玩家总结：懒的人以前安静坐后排，现在用 Claude 批量生产垃圾，嗓门还更大。\n\n（以上对白与场景均为虚构二创，原帖只描述了这次 Jira 集成翻车与后续习惯调整。）\n\n原始线索：https://news.ycombinator.com/item?id=50916998",
+  "tags": [
+    "Claude",
+    "Jira",
+    "backlog",
+    "职场吐槽",
+    "AI分工"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50916998",
+      "url": "https://news.ycombinator.com/item?id=50916998"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-16",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
