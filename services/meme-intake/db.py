@@ -69,6 +69,9 @@ def fingerprint(source: str, url: str) -> str:
 
 def canonical_url(url):
     parts = urlsplit(url)
+    if parts.hostname == 'www.bilibili.com' and parts.path.startswith('/video/BV'):
+        # The BV id names the original, regardless of share/tracking parameters.
+        return 'https://www.bilibili.com' + parts.path.rstrip('/') + '/'
     query = sorted((k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
                    if not k.lower().startswith('utm_') and k.lower() not in ('fbclid', 'gclid'))
     return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path or '/',
@@ -173,6 +176,34 @@ class Store:
         canonical = canonical_url(url)
         return any(canonical_url(r['url']) == canonical
                    for r in self.db.execute('SELECT url FROM candidates'))
+
+    def known_urls(self):
+        """Snapshot once for bounded discovery, including human rejections."""
+        return {canonical_url(r['url']) for r in self.db.execute('SELECT url FROM candidates')}
+
+    def pending_counts(self):
+        """Coverage describes the complete queue, even outside the review window."""
+        return dict(self.db.execute(
+            "SELECT character, COUNT(*) FROM candidates WHERE status='pending' GROUP BY character"))
+
+    def review_queue(self, character):
+        """Reserve space for recent originals even with a backlog of high-score news or HN."""
+        sql = """
+            WITH pool AS (
+                SELECT fp, published_at, created_at, CASE
+                    WHEN url LIKE 'https://www.bilibili.com/video/%' OR url LIKE 'https://www.v2ex.com/t/%' THEN 150
+                    WHEN url LIKE 'https://news.ycombinator.com/%' THEN 30
+                    ELSE 120 END AS slots
+                FROM candidates WHERE status='pending' AND meme_score>=30 AND character=?
+            ), ranked AS (
+                SELECT fp, slots, ROW_NUMBER() OVER (
+                    PARTITION BY slots ORDER BY julianday(published_at) DESC, created_at DESC) AS position
+                FROM pool
+            )
+            SELECT candidates.* FROM ranked JOIN candidates USING(fp)
+            WHERE position <= slots ORDER BY slots DESC, position
+        """
+        return [dict(row) for row in self.db.execute(sql, (character,))]
 
     def list(self, status=None, min_score=0.0, limit=50, character=None):
         sql = 'SELECT * FROM candidates WHERE meme_score>=?'

@@ -56,7 +56,11 @@ def selection_passes(result, item):
     if isinstance(quote, str): quote = quote.strip()
     if not isinstance(quote, str) or not 8 <= len(quote.strip()) <= 200:
         return False
-    if not any(quote in str(item.get(k, '')) for k in ('title', 'summary')):
+    def quoted(value):
+        visible = any(value in str(item.get(k, '')) for k in ('title', 'summary'))
+        fields = item.get('quote_fields')
+        return visible and (fields is None or any(value in part for part in fields))
+    if not quoted(quote):
         return False
     keys = ('event_action_quote', 'event_outcome_quote', 'model_identity_quote') if result.get('story_kind') == 'community_event' else ('player_action_quote', 'ai_response_quote')
     if result.get('source_type') == 'community_event' and result.get('story_kind') != 'community_event':
@@ -66,7 +70,7 @@ def selection_passes(result, item):
         if isinstance(value, str): value = value.strip()
         if not isinstance(value, str) or not 8 <= len(value.strip()) <= 200:
             return False
-        if not any(value in str(item.get(k, '')) for k in ('title', 'summary')):
+        if not quoted(value):
             return False
     return all(isinstance(result.get(k), str) and len(result[k].strip()) >= 6
                for k in ('comic_turn', 'reason'))
@@ -98,17 +102,29 @@ def source_timestamp(row):
         return float('-inf')
 
 
-def balanced_candidates(rows):
-    """Round-robin characters without changing quality order inside each group."""
+def balanced_candidates(rows, served=None):
+    """Alternate characters within each age band, preferring recent primary posts."""
+    now = dt.datetime.now(dt.timezone.utc).timestamp()
+    def priority(row):
+        stamp = source_timestamp(row)
+        age = (now - stamp) / 86400
+        band = 0 if age <= 7 else 1 if age <= 30 else 2
+        url = row.get('url', '')
+        source = (0 if url.startswith(('https://www.bilibili.com/video/', 'https://www.v2ex.com/t/'))
+                  else 2 if url.startswith('https://news.ycombinator.com/') else 1)
+        return band, (served or {}).get(row.get('character'), 0), source, -stamp
+
     groups = {}
-    for row in sorted(rows, key=source_timestamp, reverse=True):
-        groups.setdefault(row.get('character') or 'unknown', []).append(row)
+    for row in sorted(rows, key=priority):
+        band = priority(row)[0]
+        groups.setdefault(band, {}).setdefault(row.get('character') or 'unknown', []).append(row)
     result = []
-    while groups:
-        for key in list(groups):
-            result.append(groups[key].pop(0))
-            if not groups[key]:
-                del groups[key]
+    for roles in groups.values():
+        while roles:
+            for key in list(roles):
+                result.append(roles[key].pop(0))
+                if not roles[key]:
+                    del roles[key]
     return result
 
 

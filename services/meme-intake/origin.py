@@ -5,11 +5,41 @@ from html.parser import HTMLParser
 import urllib.parse
 import urllib.request
 
-VERSION = 'original-page-v4-community-events'
+VERSION = 'original-page-v5-quotable'
 HOSTS = {'simonwillison.net', 'www.anthropic.com', 'andonlabs.com', 'www.404media.co', 'www.cohere.com', 'cohere.com', 'openai.com'}
+SELF_REFERENCE = re.compile(r'(?<![A-Za-z0-9-])aiher\.ai(?![A-Za-z0-9-])|AI\s*萌娘梗百科|梗雷达自动收录', re.I)
+
+
+class EvidenceError(Exception):
+    """Only stable categories are logged. Never serialize upstream messages."""
+    def __init__(self, reason, temporary=False):
+        super().__init__(reason)
+        self.reason = reason
+        self.temporary = temporary
+
+
+def fetch_failure(exc):
+    if getattr(exc, 'code', None) in (404, 410):
+        return EvidenceError('original_removed')
+    return EvidenceError('fetch_failed', temporary=True)
+
+
+def self_reference(*values):
+    return any(SELF_REFERENCE.search(str(value)) for value in values)
+
+
+def has_quote(*parts):
+    # Links, markup and image descriptions cannot supply even one exact quote.
+    for part in parts:
+        text = re.sub(r'https?://\S+|\[Image description: [^\]]*\]', '', plain_text(part), flags=re.I)
+        if len(text.strip()) >= 8:
+            return True
+    return False
 
 def allowed(url):
     import community, bilibili_source, discourse_source, impostor_source
+    if not isinstance(url, str) or not url:
+        return False
     if bilibili_source.video_id(url) or discourse_source.supported(url) or impostor_source.supported(url):
         return True
     if community.supported(url):
@@ -44,17 +74,17 @@ class Text(HTMLParser):
         if not self.skip and data.strip():
             self.parts.append(data.strip())
 
-def fetch(url):
+def fetch(url, *, strict=False):
     import bilibili_source, discourse_source, impostor_source
     if impostor_source.supported(url):
         return impostor_source.evidence(url)
     if discourse_source.supported(url):
         return discourse_source.evidence(url)
     if bilibili_source.video_id(url):
-        return bilibili_source.evidence(url)
+        return bilibili_source.evidence(url, strict=strict)
     import community
     if community.supported(url):
-        return community.evidence(url)
+        return community.evidence(url, strict=strict)
     if not allowed(url):
         return None
     try:
@@ -72,12 +102,14 @@ def fetch(url):
             return None
         return {'version': VERSION, 'url': url, 'text': text,
                 'sha256': hashlib.sha256(text.encode()).hexdigest()}
-    except (OSError, ValueError, UnicodeError):
+    except (OSError, ValueError, UnicodeError) as exc:
+        if strict:
+            raise fetch_failure(exc) from None
         return None
 
 
 class PlainText(HTMLParser):
-    """Keep inline text contiguous; discard executable markup, preserve image descriptions."""
+    """Keep inline text contiguous and exclude executable markup and image alt text."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.parts = []
@@ -88,7 +120,7 @@ class PlainText(HTMLParser):
         if not self.skip and tag in ('p', 'div', 'br', 'li', 'blockquote'):
             self.parts.append(' ')
         if not self.skip and tag == 'img':
-            self.parts.append(' ' + dict(attrs).get('alt', '') + ' ')
+            self.parts.append(' ')
     def handle_endtag(self, tag):
         if tag in ('script', 'style', 'noscript') and self.skip:
             self.skip -= 1
@@ -108,7 +140,7 @@ def plain_text(value):
 def selection_input(item):
     # Same canonical text is used for model input AND exact evidence checks.
     return dict(item, title=plain_text(item.get('title', ''))[:6000],
-                summary=plain_text(item.get('summary', ''))[:6000])
+                summary=re.sub(r'\[Image description: [^\]]*\]', '', plain_text(item.get('summary', '')))[:6000])
 
 
 class SourceLinks(HTMLParser):
@@ -122,22 +154,45 @@ class SourceLinks(HTMLParser):
                 self.urls.append(url)
 
 
-def resolve(item, original_claim):
+def source_urls(item, original_claim):
+    url = item.get('url', '')
+    if original_claim:
+        return [url] if allowed(url) else []
+    parser = SourceLinks()
+    parser.feed(str(item.get('summary', '')))
+    return [u for u in parser.urls if u != url][:3]
+
+
+def early_issue(item):
+    if self_reference(item.get('url'), item.get('title'), item.get('summary')):
+        return 'self_reference'
+    if not allowed(item.get('url')) and not source_urls(item, False):
+        return 'no_original_link'
+    if not has_quote(item.get('title', ''), item.get('summary', '')):
+        return 'no_quotable_text'
+    return None
+
+
+def resolve(item, original_claim, *, strict=False):
     """Fetch bounded evidence, never infer authorship from a domain alone.
 
     A secondary feed may explicitly link its original author. Follow only
     allowlisted HTTPS links in that feed summary, not arbitrary search/redirects.
     The fetched text must still pass independent primary-source selection.
     """
-    if original_claim:
-        urls = [item.get('url', '')]
-    else:
-        parser = SourceLinks()
-        parser.feed(str(item.get('summary', '')))
-        urls = [u for u in parser.urls if u != item.get('url')][:3]
+    urls = source_urls(item, original_claim)
+    failure = EvidenceError('no_original_link')
     for url in urls:
-        evidence = fetch(url)
+        try:
+            evidence = fetch(url, strict=True) if strict else fetch(url)
+        except EvidenceError as exc:
+            if not failure.temporary:
+                failure = exc
+            continue
         if evidence:
             evidence['discovery_url'] = item.get('url', '')
             return evidence
+        failure = EvidenceError('fetch_failed', temporary=True)
+    if strict:
+        raise failure
     return None

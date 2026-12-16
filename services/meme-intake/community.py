@@ -11,6 +11,7 @@ import urllib.request as ur
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import origin
+import daily_plan
 
 ALIASES = {
     'claude': ('Claude',), 'doubao': ('豆包', 'Doubao'),
@@ -76,7 +77,7 @@ def supported(url):
         return False
 
 
-def evidence(url):
+def evidence(url, *, strict=False):
     """Return only the exact post/comment, never neighboring replies or search text."""
     if not supported(url):
         return None
@@ -86,40 +87,58 @@ def evidence(url):
             rows = parse_reddit(get('https://www.reddit.com' + p.path.rstrip('/') + '/.rss'))
             row = next((r for r in rows if reddit_id(r['url']) == reddit_id(url)), None)
             if not row:
-                return None
+                raise origin.EvidenceError('fetch_failed', temporary=True)
         elif p.hostname == 'www.v2ex.com':
             result = get('https://www.v2ex.com/api/topics/show.json?id=' + p.path.split('/')[-1], True)
-            row0 = result[0] if isinstance(result, list) and len(result) == 1 else {}
+            if not isinstance(result, list) or len(result) != 1:
+                raise origin.EvidenceError('fetch_failed', temporary=True)
+            row0 = result[0]
             if str(row0.get('id')) != p.path.split('/')[-1]:
-                return None
+                raise origin.EvidenceError('origin_id_mismatch')
             row = {'title': row0.get('title', ''), 'summary': row0.get('content', ''),
                    'published_at': dt.datetime.fromtimestamp(row0['created'], dt.timezone.utc).isoformat(),
                    'author': row0.get('member', {}).get('username', '')}
         else:
             ident = up.parse_qs(p.query)['id'][0]
             result = get('https://hacker-news.firebaseio.com/v0/item/' + ident + '.json', True)
-            if not result or str(result.get('id')) != ident or result.get('deleted') or result.get('dead'):
-                return None
+            if not result:
+                raise origin.EvidenceError('fetch_failed', temporary=True)
+            if str(result.get('id')) != ident:
+                raise origin.EvidenceError('origin_id_mismatch')
+            if result.get('deleted') or result.get('dead'):
+                raise origin.EvidenceError('original_removed')
             # Only comments/self posts. External news titles are not personal stories.
             if result.get('type') not in ('comment', 'story') or not result.get('text'):
-                return None
-            row = {'title': result.get('title', 'Player comment'), 'summary': origin.plain_text(result['text']),
+                raise origin.EvidenceError('no_quotable_text')
+            row = {'title': result.get('title', ''), 'summary': origin.plain_text(result['text']),
                    'published_at': dt.datetime.fromtimestamp(result['time'], dt.timezone.utc).isoformat(),
                    'author': result.get('by', '')}
         text = origin.plain_text(row['title'] + ' ' + row['summary'])[:6000]
-        if len(text) < 80 or not row.get('published_at'):
-            return None
+        if len(text) < 80 or not origin.has_quote(row['summary']):
+            raise origin.EvidenceError('no_quotable_text')
+        if origin.self_reference(text):
+            raise origin.EvidenceError('self_reference')
+        stamp = dt.datetime.fromisoformat(row['published_at'].replace('Z', '+00:00'))
+        if stamp.tzinfo is None or stamp > dt.datetime.now(dt.timezone.utc):
+            raise origin.EvidenceError('unverified_date')
         return {'version': origin.VERSION, 'url': url, 'text': text,
+                'quote_fields': [origin.plain_text(row['title']), origin.plain_text(row['summary'])],
                 'published_at': row['published_at'], 'author': row.get('author', ''),
                 'sha256': hashlib.sha256(text.encode()).hexdigest()}
-    except (OSError, ValueError, KeyError, TypeError, ET.ParseError):
+    except origin.EvidenceError:
+        if strict:
+            raise
+        return None
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError, ET.ParseError) as exc:
+        if strict:
+            raise origin.fetch_failure(exc) from None
         return None
 
 
-def discover(store, runtime, counts, target=10, now=None):
-    """Rotate four underfilled roles per run; each role refreshed every four hours.
+def discover(store, runtime, counts, target=daily_plan.CHARACTER_LIMIT, now=None):
+    """Rotate four roles per run; each role refreshed every four hours.
 
-    Up to 100 Reddit + 50 HN leads/role, plus a shared Chinese community feed.
+    Two V2EX searches, one small targeted HN sample, and shared Reddit throttling.
     Persist retrieval receipts even on errors; failed sources retry after one hour.
     """
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -131,7 +150,7 @@ def discover(store, runtime, counts, target=10, now=None):
         age = now.timestamp() - old.get('checked_epoch', 0)
         return counts.get(c, 0) < target and age >= (3600 if old.get('failed') else 14400)
     missing = sorted((c for c in ALIASES if due(c)), key=lambda c: (roles.get(c, {}).get('checked_epoch', 0), counts.get(c, 0)))[:4]
-    if not missing:
+    if not missing or sum(counts.values()) >= daily_plan.HARD_LIMIT:
         return state
     v2rows = []
     v2error = None
@@ -140,9 +159,10 @@ def discover(store, runtime, counts, target=10, now=None):
             v2rows.append({'url': 'https://www.v2ex.com/t/' + str(int(r['id'])),
                 'title': r.get('title', ''), 'summary': r.get('content', ''),
                 'published_at': dt.datetime.fromtimestamp(r['created'], dt.timezone.utc).isoformat()})
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, AttributeError) as exc:
         v2error = type(exc).__name__
     import db
+    known = store.known_urls()
     for character in missing:
         queries = ' OR '.join('"' + a + '"' for a in ALIASES[character])
         receipts = []; leads = list(v2rows)
@@ -151,11 +171,11 @@ def discover(store, runtime, counts, target=10, now=None):
         story_term = ('回复', '离谱', '翻车', '聊天')[round_number % 4]
         en_term = ('I asked', 'told me', 'my conversation', 'refused')[round_number % 4]
         for name, url in (
+            ('v2ex-search', 'https://www.sov2ex.com/api/search?' + up.urlencode({'q': zh_name, 'sort': 'created', 'size': 50})),
+            ('v2ex-story', 'https://www.sov2ex.com/api/search?' + up.urlencode({'q': zh_name + ' ' + story_term, 'sort': 'created', 'size': 50})),
             ('reddit', 'https://www.reddit.com/search.rss?' + up.urlencode({'q': queries, 'sort': 'new', 't': 'month', 'limit': 100})),
-            ('v2ex-search', 'https://www.sov2ex.com/api/search?' + up.urlencode({'q': {'doubao':'豆包','ernie':'文心一言','hy4-preview':'混元','muse-spark':'Meta AI'}.get(character, ALIASES[character][0]), 'sort': 'created', 'size': 50})),
-            ('hn', 'https://hn.algolia.com/api/v1/search_by_date?' + up.urlencode({'query': ALIASES[character][0], 'tags': 'comment', 'hitsPerPage': 50})),
-            ('hn-story', 'https://hn.algolia.com/api/v1/search_by_date?' + up.urlencode({'query': ALIASES[character][0] + ' ' + en_term, 'tags': 'comment', 'hitsPerPage': 50})),
-            ('v2ex-story', 'https://www.sov2ex.com/api/search?' + up.urlencode({'q': zh_name + ' ' + story_term, 'sort': 'created', 'size': 50}))):
+            ('hn-story', 'https://hn.algolia.com/api/v1/search_by_date?' + up.urlencode({'query': ALIASES[character][0] + ' ' + en_term, 'tags': 'comment', 'hitsPerPage': 8,
+                'numericFilters': 'created_at_i>' + str(int(now.timestamp()) - 30 * 86400)}))):
             if name == 'reddit' and now.timestamp() < state.get('reddit_after', 0):
                 receipts.append({'source': name, 'status': 'cooldown'})
                 continue
@@ -175,35 +195,40 @@ def discover(store, runtime, counts, target=10, now=None):
                     rows = [{'url': 'https://news.ycombinator.com/item?id=' + str(r['objectID']),
                              'title': r.get('story_title') or 'Player comment',
                              'summary': origin.plain_text(r.get('comment_text') or ''),
-                             'published_at': r.get('created_at', '')} for r in get(url, True).get('hits', [])]
+                             'published_at': r.get('created_at', '')} for r in get(url, True).get('hits', [])[:8]]
                 leads.extend(rows)
                 receipts.append({'source': name, 'received': len(rows), 'status': 'ok'})
-            except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
+            except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, OverflowError, ET.ParseError) as exc:
                 status = getattr(exc, 'code', None)
                 if name == 'reddit':
                     state['reddit_after'] = now.timestamp() + 3600
                 receipts.append({'source': name, 'status': 'unavailable', 'error': type(exc).__name__, 'http_status': status})
         added = 0
         for row in leads:
+            if not isinstance(row['title'], str) or not isinstance(row['summary'], str):
+                continue
             text = row['title'] + ' ' + row['summary']
-            if not matches(character, text) or len(row['summary']) < 80 or not supported(row['url']) or store.has_url(row['url']):
+            if (not matches(character, text) or len(row['summary']) < 80 or not supported(row['url'])
+                    or origin.self_reference(text) or not origin.has_quote(row['summary']) or db.canonical_url(row['url']) in known):
                 continue
             # Unknown dates cannot enter the original-story queue.
             try:
                 stamp = dt.datetime.fromisoformat(row['published_at'].replace('Z', '+00:00'))
-                if stamp.tzinfo is None or stamp > now:
+                if stamp.tzinfo is None or stamp > now or (row['url'].startswith('https://news.ycombinator.com/')
+                        and now - stamp > dt.timedelta(days=30)):
                     continue
-            except (ValueError, TypeError):
+            except (ValueError, TypeError, AttributeError):
                 continue
             source = 'player-community-' + character
             card = {'suggested_character': character, 'source_url': row['url'],
                     'source_title': row['title'], 'note': '玩家原帖线索；待重新抓取原文与独立审核。'}
             if store.add_candidate(dict(row, fp=db.fingerprint(source, row['url']), source=source,
                     character=character, meme_score=40, draft=json.dumps(card, ensure_ascii=False))):
+                known.add(db.canonical_url(row['url']))
                 added += 1
         roles[character] = {'round': round_number + 1, 'story_terms': [en_term, story_term], 'checked_epoch': now.timestamp(), 'checked_at': now.isoformat(),
                             'added': added, 'sources': receipts, 'v2ex_error': v2error,
-                            'failed': any(r['status'] != 'ok' for r in receipts)}
+                            'failed': bool(v2error) or any(r['status'] == 'unavailable' for r in receipts)}
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2), 'utf-8'); tmp.replace(path)
     return state

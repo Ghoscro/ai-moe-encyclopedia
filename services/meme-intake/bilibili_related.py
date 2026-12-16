@@ -13,6 +13,7 @@ import time
 
 import bilibili_source
 import community
+import origin
 
 MAX_SEEDS = 2
 MAX_SECONDS = 60
@@ -25,7 +26,7 @@ def _fetch(url, timeout):
     script = 'import community,json,sys;print(json.dumps(community.get(sys.argv[1],True)))'
     result = subprocess.run([sys.executable, '-c', script, url],
         cwd=Path(__file__).resolve().parent, env=env, capture_output=True,
-        timeout=timeout, check=True)
+        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), timeout=timeout, check=True)
     return json.loads(result.stdout)
 
 
@@ -64,7 +65,8 @@ def discover(seeds, runtime, now=None):
         if not old or now.timestamp() - old.get('checked_epoch', 0) >= interval:
             due[ident] = old.get('checked_epoch', 0)
     found = {}
-    for ident in sorted(due, key=lambda key: (due[key], key))[:MAX_SEEDS]:
+    # Ties use caller order (recent verified originals before bootstrap links).
+    for ident in sorted(due, key=due.get)[:MAX_SEEDS]:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             break
@@ -87,8 +89,11 @@ def discover(seeds, runtime, now=None):
                     continue
                 owner = row.get('owner') or {}
                 role = character_for(row.get('title'), owner.get('name') if isinstance(owner, dict) else None)
-                if role and bv != ident:
+                if role and bv != ident and not origin.self_reference(row['title'], owner.get('name')):
                     found[url] = {'character': role, 'title': row['title'], 'url': url}
+                    stamp = row.get('pubdate')
+                    if type(stamp) is int and 0 < stamp <= now.timestamp():
+                        found[url]['published_epoch'] = stamp
                     receipt['leads'] += 1
             receipt['status'] = 'ok'
         except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:

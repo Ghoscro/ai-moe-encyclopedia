@@ -1,4 +1,4 @@
-"""Daily per-character coverage from verified receipts, plus bounded archive discovery."""
+"""Site-wide daily limits and character rotation from verified public receipts."""
 import datetime as dt
 import json
 import re
@@ -6,7 +6,10 @@ import urllib.request
 from pathlib import Path
 import origin
 
-TARGET = 10
+TARGET = 3
+HARD_LIMIT = 8
+CHARACTER_LIMIT = 2
+BATCH_LIMIT = 3
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 ROSTER = {'claude':'claude','doubao':'doubao','gpt':'openai','deepseek':'deepseek',
@@ -17,8 +20,9 @@ ROSTER = {'claude':'claude','doubao':'doubao','gpt':'openai','deepseek':'deepsee
 def today():
     return dt.datetime.now(TZ).date().isoformat()
 
-def live_counts(runtime, date=None):
-    date = date or today()
+def verified_entries(runtime, date=None):
+    """Yield verified originals. A withdrawal can be recorded in a later receipt."""
+    import db
     receipts=[]
     for p in sorted(Path(runtime).glob('release-*.json'))+[Path(runtime)/'pipeline.json']:
         if p.exists():
@@ -28,38 +32,68 @@ def live_counts(runtime, date=None):
         withdrawn.update(r.get('withdrawn_ids', []))
         if r.get('withdrawn_at'):
             withdrawn.update(e['id'] for e in r.get('entries', []))
-    seen=set();seen_sources=set();counts={c:0 for c in ROSTER}
+    seen=set();seen_sources=set()
     for r in receipts:
         stamp=r.get('verified_at')
         if r.get('stage')!='live' or not stamp:
             continue
-        if dt.datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(TZ).date().isoformat()!=date:
+        verified = dt.datetime.fromisoformat(stamp.replace('Z','+00:00'))
+        if verified.tzinfo is None:
+            continue
+        day = verified.astimezone(TZ).date().isoformat()
+        if date and day != date:
             continue
         for e in r.get('entries', []):
-            import db
             url=e.get('url') or next((s.get('url') for s in e.get('entry', {}).get('sources', []) if s.get('url')), '')
-            source=(e['character'], db.canonical_url(url)) if url else None
-            if e['id'] not in seen|withdrawn and e['character'] in counts and (source is None or source not in seen_sources):
-                counts[e['character']]+=1;seen.add(e['id'])
-                if source: seen_sources.add(source)
+            source = db.canonical_url(url) if url else None
+            if ((day, e['id']) in seen or e['id'] in withdrawn or e.get('character') not in ROSTER
+                    or (source and (day, source) in seen_sources)):
+                continue
+            seen.add((day, e['id']))
+            if source:
+                seen_sources.add((day, source))
+            yield dict(e, url=url, verified_at=stamp, verified_day=day)
+
+
+def live_counts(runtime, date=None, *, history=None):
+    date = date or today()
+    counts = dict.fromkeys(ROSTER, 0)
+    if history is None:
+        history = verified_entries(runtime, date)
+    for e in history:
+        if e['verified_day'] == date:
+            counts[e['character']] += 1
     return counts
 
-def write_coverage(runtime, rows):
+
+def batch_limit(counts, requested):
+    """After the soft target, consider only one additional story at a time."""
+    live = sum(counts.values())
+    return max(0, min(requested, BATCH_LIMIT, HARD_LIMIT - live, max(1, TARGET - live)))
+
+def write_coverage(runtime, rows, *, history=None):
     date=today()
-    counts=live_counts(runtime,date)
-    data={'date':date,'timezone':'Asia/Shanghai','target_per_character':TARGET,'characters':{}}
+    counts=live_counts(runtime, date, history=history)
+    total = sum(counts.values())
+    data = {'date': date, 'timezone': 'Asia/Shanghai', 'scope': 'site',
+            'target': TARGET, 'hard_limit': HARD_LIMIT, 'live': total,
+            'shortfall': max(0, TARGET - total), 'remaining': max(0, HARD_LIMIT - total),
+            'status': 'at_limit' if total >= HARD_LIMIT else ('target_met' if total >= TARGET else 'open'),
+            # Keep legacy numeric fields readable. No individual quotas remain.
+            'target_per_character': 0, 'character_limit': CHARACTER_LIMIT, 'characters': {}}
     for c in ROSTER:
-        pending=[r for r in rows if r.get('character')==c and r.get('status')=='pending']
-        data['characters'][c]={'live':counts[c],'target':TARGET,'shortfall':max(0,TARGET-counts[c]),'pending_candidates':len(pending),
-            'status':'complete' if counts[c]>=TARGET else ('awaiting_review' if pending else 'source_gap')}
+        pending = rows.get(c, 0) if isinstance(rows, dict) else sum(
+            r.get('character') == c and r.get('status') == 'pending' for r in rows)
+        data['characters'][c]={'live':counts[c],'target':0,'shortfall':0,'pending_candidates':pending,
+            'status':'at_limit' if counts[c]>=CHARACTER_LIMIT else ('awaiting_review' if pending else 'source_gap')}
     target=Path(runtime)/'daily-coverage.json';tmp=target.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(target)
     return data
 
-def discover_archives(store, runtime, limit_per_character=2):
+def discover_archives(store, runtime, limit_per_character=2, *, counts=None):
     """Author-written archives are leads, never automatically approved content.
 
-    At most two previously unseen pages per missing character per day. Empty tag
+    At most two previously unseen pages per character per day. Empty tag
     pages are recorded as source gaps; tags do not prove authorship or humor.
     """
     import db
@@ -70,12 +104,15 @@ def discover_archives(store, runtime, limit_per_character=2):
         if old.get('date')!=today(): old = None
     report=old or {'date':today(),'characters':{}}
     attempted=0
-    counts=live_counts(runtime)
+    if counts is None:
+        counts=live_counts(runtime)
+    if sum(counts.values()) >= TARGET:
+        return report  # No archive top-ups after the soft goal.
     for character,tag in ROSTER.items():
         if character in report['characters']: continue
         if attempted>=3: break
-        if counts[character]>=TARGET:
-            report['characters'][character]={'status':'daily_target_met','added':0};continue
+        if counts[character]>=CHARACTER_LIMIT:
+            report['characters'][character]={'status':'at_limit','added':0};continue
         attempted+=1
         url='https://simonwillison.net/tags/'+tag+'/'
         added=0;examined=0

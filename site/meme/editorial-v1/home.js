@@ -19,6 +19,7 @@
     count.textContent = matches.length ? `找到 ${matches.length} 条与「${query}」有关的内容` : `没有找到「${query}」。试试角色名，或换个关键词。`;
     for (const entry of matches.slice(0, 80)) {
       const a = document.createElement('a'); a.className = 'result-item'; a.href = entry.href;
+      if (entry.href.startsWith('/stories/')) a.dataset.storyId = entry.href.split('/')[2];
       const small = document.createElement('small'); small.textContent = entry.owner;
       const h3 = document.createElement('h3'); h3.textContent = entry.title;
       const p = document.createElement('p'); p.textContent = entry.text.slice(0, 110);
@@ -43,5 +44,5 @@
     else if (e.key.toLowerCase() === 'r') random();
   });
   const query = new URLSearchParams(location.search).get('q');
-  if (query) search(query, false);
+  if (query) search(query);
 })();

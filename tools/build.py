@@ -9,13 +9,18 @@ import shutil
 from pathlib import Path
 from urllib.parse import urlparse
 
+try:
+    from tools import reader
+except ModuleNotFoundError:
+    import reader  # Direct invocation from tools/ or the intake runner.
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/Ghoscro/ai-moe-encyclopedia'
 SITE_ORIGIN = 'https://aiher.ai'
 EDITORIAL_THEMES = {'qwen', 'gemini', 'mistral', 'minimax', 'ernie', 'muse-spark', 'hy4-preview'}
 CHARACTERS = {'claude':'Claude','doubao':'豆包','gpt':'GPT 龙娘','codex':'Codex 娘','deepseek':'DeepSeek','kimi':'Kimi','glm':'GLM','grok':'Grok','qwen':'千问','gemini':'Gemini','mistral':'Mistral','minimax':'MiniMax','ernie':'文心','muse-spark':'Muse Spark','hy4-preview':'HY4 Preview','sudo':'Sudo','waifu':'AI 陪伴'}
 KINDS = {'sourced':'有出处的趣事','community':'社区梗 · 出处待补','original':'原创日常 · 虚构二创'}
-FIELDS = {'id','character','title','summary','body','tags','kind','sources','contributor','date','editor_note'}
+FIELDS = {'id','character','title','summary','body','tags','kind','sources','contributor','date','editor_note','collected_at'}
 
 def safe_url(value):
     if not isinstance(value, str) or len(value) > 2000 or any(ord(c) < 32 for c in value):
@@ -50,6 +55,8 @@ def validate(row, filename=None):
     day = string(row,'date',10,10)
     if datetime.date.fromisoformat(day).isoformat() != day:
         raise ValueError('date 须为 YYYY-MM-DD')
+    if 'collected_at' in row:
+        reader.timestamp(string(row, 'collected_at', 16, 40))
     tags = row.get('tags',[])
     if not isinstance(tags,list) or len(tags)>8 or any(not isinstance(t,str) or not 1<=len(t)<=24 for t in tags):
         raise ValueError('tags 最多8项，每项1–24字符')
@@ -110,7 +117,7 @@ def entries(root=ROOT):
             raise ValueError('Illustration requires matching visual review: '+row['id'])
     return rows
 
-def card(row):
+def card(row, dates=None):
     e=html.escape
     illustration=''
     ident=row.get('id','')
@@ -122,7 +129,13 @@ def card(row):
     sources=''.join('<a href="'+e(s['url'],quote=True)+'" rel="noopener noreferrer" target="_blank">'+e(s['title'])+' ↗</a> ' for s in row.get('sources',[]))
     tags=' '.join('#'+e(t) for t in row.get('tags',[]))
     note='<p class="community-note">'+e(row.get('editor_note',''))+'</p>' if row.get('editor_note') else ''
-    return f'<article class="community-entry" id="{e(row["id"])}"><small>{KINDS[row["kind"]]} · {e(row["date"])}</small><h3>{e(row["title"])}</h3><p class="community-summary">{e(row["summary"])}</p>{illustration}{paragraphs}{note}<p>{tags}</p><div class="community-credit">投稿：{e(row["contributor"])} · {sources}</div></article>'
+    dates = reader.collection(ROOT) if dates is None else dates
+    link = reader.story_link(row, '单篇阅读 →', 'story-permalink')
+    when = reader.dateline(row, dates)
+    return (f'<article class="community-entry" id="{e(row["id"])}" data-kind="{e(row["kind"])}">'
+            f'<small>{KINDS[row["kind"]]} · {when}</small><h3>{e(row["title"])}</h3>'
+            f'<p class="community-summary">{e(row["summary"])}</p>{link}{illustration}{paragraphs}'
+            f'{note}<p>{tags}</p><div class="community-credit">投稿：{e(row["contributor"])} · {sources}</div></article>')
 
 def strip():
     return '<aside class="community-strip" aria-label="社区投稿"><span>有新梗？来补一页。</span><a href="/meme/contribute/">投稿新梗 ↗</a><a href="'+REPO+'" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></aside>'
@@ -153,7 +166,14 @@ def migrate_page(doc, path):
     if path == 'cafe/index.html':
         return doc
     counter = '<aside class="pageviews" data-pageviews aria-label="页面浏览统计"><span>累计浏览 <b data-count="total">—</b></span><span>今日浏览 <b data-count="today">—</b></span><span>本页浏览 <b data-count="page">—</b></span><small data-stats-note>页面浏览次数 · 今日按北京时间计算</small></aside>'
-    doc = doc.replace('</head>', '<link rel="stylesheet" href="/meme/pageviews.css"><script defer src="/meme/pageviews.js"></script></head>', 1)
+    doc = doc.replace('</head>', '<link rel="stylesheet" href="/meme/pageviews.css"><script defer src="/meme/pageviews.js?v=reader1"></script></head>', 1)
+    notice = ('<details class="reading-privacy"><summary>统计说明与选择</summary>'
+              '<p>浏览次数包含刷新。本站按天汇总新梗卡片展示、点击、打开、续读和分享操作。'
+              '同一标签页在半小时无操作或北京午夜后重新计次。阅读统计不上传单篇阅读顺序。'
+              '浏览器在本地记住最近到访日和七天内是否来过，用于估算回访。'
+              '本标签页可以暂停统计，也可用浏览器的拒绝跟踪选项。</p>'
+              '<a href="?stats=off">暂停本标签页统计</a> · <a href="?stats=on">恢复统计</a></details>')
+    counter = counter.replace('</aside>', notice + '</aside>')
     doc = doc.replace('</body>', counter + '</body>', 1)
     return doc
 
@@ -172,6 +192,9 @@ def build(root=ROOT, output=None):
     shutil.copytree(root/'site',output)
     rows=entries(root)
     base=baseline(root)
+    dates = reader.collection(root)
+    rows = reader.ordered(rows, dates)
+    reader.render(output, rows, dates, CHARACTERS, KINDS, SITE_ORIGIN)
     for slug in ('meme',*CHARACTERS):
         p=output/slug/'index.html'
         doc=p.read_text(encoding='utf-8')
@@ -179,18 +202,22 @@ def build(root=ROOT, output=None):
         own=[r for r in rows if r['character']==slug]
         section=''
         if own:
-            section='<section class="community-submissions" aria-labelledby="community-title"><h2 id="community-title">社区补档</h2>'+''.join(card(r) for r in own)+'</section>'
+            section='<section class="community-submissions" aria-labelledby="community-title"><h2 id="community-title">玩家故事</h2>'+''.join(card(r, dates) for r in own)+'</section>'
+            doc=doc.replace('</head>', '<link rel="stylesheet" href="/meme/reader-roles.css"></head>', 1)
+            doc=doc.replace('</body>', '<script defer src="/meme/reader-roles.js"></script></body>', 1)
         if slug in EDITORIAL_THEMES:
             doc=re.sub(r'<body\b',lambda m:m.group(0)+' data-editorial-theme="'+slug+'"',doc,count=1)
             doc=doc.replace('</main>',strip()+section+'</main>',1)
-        else:
+        elif slug != 'meme':
             doc=re.sub(r'(<main\b[^>]*>)',lambda m:m.group(1)+strip(),doc,count=1)
             if own:
                 doc=re.sub(r'(<main\b[^>]*>.*?</aside>)',lambda m:m.group(1)+section,doc,count=1,flags=re.S)
         if slug=='meme':
-            additions=[{'type':'meme','owner':CHARACTERS[r['character']],'title':r['title'],'text':r['summary']+' '+r['body'],'href':'/'+r['character']+'/#'+r['id'],'keywords':' '.join(r.get('tags',[]))} for r in rows]
+            doc=doc.replace('<!-- fresh-feed -->', reader.feed(rows, dates, CHARACTERS))
+            doc=doc.replace('</main>',strip()+'</main>',1)
+            additions=[{'type':'meme','owner':CHARACTERS[r['character']],'title':r['title'],'text':r['summary']+' '+r['body'],'href':reader.route(r),'keywords':' '.join(r.get('tags',[]))} for r in rows]
             # Escape < so user text can never terminate the application/json script.
-            data=json.dumps(base+additions,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
+            data=json.dumps(additions+base,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
             doc=re.sub(r'(<script\b[^>]*id=["\']search-data["\'][^>]*>).*?(</script>)',lambda m:m.group(1)+data+m.group(2),doc,count=1,flags=re.S)
         p.write_text(doc,encoding='utf-8',newline='\n')
     total=sum(e.get('type')=='meme' for e in base)+len(rows)
@@ -199,6 +226,7 @@ def build(root=ROOT, output=None):
         page.write_text(migrate_page(page.read_text(encoding='utf-8'), page.relative_to(output).as_posix()), encoding='utf-8', newline='\n')
     shutil.copyfile(output/'meme/index.html', output/'index.html')
     urls = ['https://aiher.ai/'] + [SITE_ORIGIN+'/'+slug+'/' for slug in CHARACTERS] + [SITE_ORIGIN+'/meme/contribute/', SITE_ORIGIN+'/cafe/']
+    urls += [SITE_ORIGIN + '/stories/'] + [SITE_ORIGIN + reader.route(row) for row in rows]
     (output/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>\n', encoding='utf-8')
     (output/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://aiher.ai/sitemap.xml\n', encoding='utf-8')
     print(f'Built {total} entries ({len(rows)} community submissions) into {output.name}')
