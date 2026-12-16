@@ -1,0 +1,25 @@
+{
+  "id": "player-community-claude-1cea5adc05",
+  "character": "claude",
+  "title": "Claude 与 Codex 对撞修 bug：跑到额度耗尽也没分出胜负",
+  "summary": "玩家让 Claude 和 Codex 互相挑错修 bug，结果两边你来我往修个不停，直到计划额度用完才停。",
+  "body": "第一格：玩家把同一个任务交给 Claude 和 Codex，还特意叮嘱 Claude“目标没达成就不许停”。Claude 点头，Codex 也点头，两个模型隔着屏幕对视，气氛像要打一场辩论赛。\n\n第二格：Claude 修一个 bug，Codex 立刻挑出另一个；Codex 补上，Claude 又指出新问题。修复和报错像乒乓球一样来回弹，玩家坐在中间，表情从期待变成呆滞。\n\n第三格：玩家终于喊停，发现两边不是没干活，而是干得太投入——计划额度先被耗光了。Claude 一脸无辜，Codex 也一脸无辜，只剩玩家盯着账单发呆。\n\n第四格：玩家后来改用严重度和可能性排优先级，写成规则放进 CLAUDE.md：P0、P1 自动修，P3 进 backlog，P2 先问人。Claude 读到规则后安静多了，玩家也终于不用再当乒乓球桌。\n\n（以上对白与反应均为虚构二创，原帖只记录了玩家让 Claude 与 Codex 对抗式审查、最终耗尽计划额度的经历。）\n\n原始线索：https://news.ycombinator.com/item?id=50912601",
+  "tags": [
+    "Claude",
+    "Codex",
+    "修bug",
+    "对抗审查",
+    "额度耗尽",
+    "优先级矩阵"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50912601",
+      "url": "https://news.ycombinator.com/item?id=50912601"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-16",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。"
+}
