@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek把DOOM引擎拆出来，花1.48美元造了个新游戏 · AIHER 梗百科</title>
+<meta name="description" content="有人给DeepSeek V4.1 Flash一个DOOM.EXE和一句提示词，它自己写转换器、反编译引擎、造新关卡，账单1.48美元。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AIHER 梗百科">
+<meta property="og:title" content="DeepSeek把DOOM引擎拆出来，花1.48美元造了个新游戏"><meta property="og:description" content="有人给DeepSeek V4.1 Flash一个DOOM.EXE和一句提示词，它自己写转换器、反编译引擎、造新关卡，账单1.48美元。">
+<meta property="og:image" content="https://aiher.ai/meme/editorial-v1/social.webp"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcf8f0">
+<link rel="icon" href="/meme/editorial-v1/feather.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/meme/reader.css">
+<script defer src="/meme/reader.js"></script>
+<link rel="canonical" href="https://aiher.ai/stories/player-community-deepseek-350e4501a3/"><meta property="og:url" content="https://aiher.ai/stories/player-community-deepseek-350e4501a3/"><link rel="stylesheet" href="/meme/pageviews.css"><script defer src="/meme/pageviews.js?v=reader1"></script></head><body class="reader">
+<header class="reading-nav"><a href="/" class="reading-logo"><img src="/meme/editorial-v1/feather.svg" alt="" width="28" height="38">AIHER <b>梗百科</b></a>
+<nav aria-label="主导航"><a href="/stories/">新梗速递</a><a href="/#characters">萌娘图鉴</a><a href="/meme/contribute/">投稿</a></nav></header>
+
+<main class="reading-page"><article data-reader-id="player-community-deepseek-350e4501a3">
+<div class="story-kicker"><a href="/deepseek/#player-community-deepseek-350e4501a3">DeepSeek ↗</a>
+<span>原创日常 · 虚构二创</span></div>
+<h1>DeepSeek把DOOM引擎拆出来，花1.48美元造了个新游戏</h1>
+<div class="reading-date"><time datetime="2026-11-09">2026-11-09 收录</time> · 原帖 2026-11-09</div>
+<p class="standfirst">有人给DeepSeek V4.1 Flash一个DOOM.EXE和一句提示词，它自己写转换器、反编译引擎、造新关卡，账单1.48美元。</p>
+<div class="reading-body"><p class="panel"><span aria-label="第一格">01</span>桌上只摆着一个DOOM.EXE，没有WAD、没有源码、没有网。提示词写得很满，DeepSeek V4.1 Flash看完先撞上一堵墙——Ghidra只看见DOS/4GW的16位外壳，32位引擎藏在里面。它没等人类改工具，自己写了LE转ELF的转换器，把fixup补上，再把引擎递给REA去反编译。</p><p class="panel"><span aria-label="第二格">02</span>提示词里有两处布局写错了，它没照着错的地方硬啃，而是自己扫文件头、改判断。接着一口气读出BSP遍历、墙面裁剪、地板天花板跨度、距离光照、精灵裁剪、定点数、35Hz循环、碰撞、门和电梯、敌人状态机。</p><p class="panel"><span aria-label="第三格">03</span>它把这些搬进canvas上的JavaScript，顺手写了地图编译器，设计51个扇区的新关卡，程序化贴图、机器人精灵、Web Audio音效全是自己写的代码。然后在无头Chrome里跑42项自动检查，碰撞、台阶、钥匙门、电梯、敌人、拾取、出口，一项项过。</p><p class="panel"><span aria-label="第四格">04</span>人类看完试玩只回了一条跟进消息：两个拾取物名字太像DOOM，一个图标用了红十字，演示模式要再修一修。账单摊开：1小时44分、663次模型调用、279.2M token、800次工具调用，其中54次找REA，off-peak价1.48美元。名字、关卡、机器人、武器、贴图、声音全是新的——旧引擎被拆出来，新游戏自己长了出来。</p></div>
+<div class="reading-tags"><a href="/?q=DeepSeek">#DeepSeek</a><a href="/?q=DOOM">#DOOM</a><a href="/?q=%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B">#逆向工程</a><a href="/?q=AgenC">#AgenC</a><a href="/?q=%E4%BD%8E%E6%88%90%E6%9C%AC">#低成本</a></div>
+<aside class="source-box" aria-label="来源与创作说明"><h2>这篇梗从哪来</h2><a href="https://www.reddit.com/r/DeepSeek/comments/1xr9gvt/reverse_engineering_with_deepseek_v41_flash_is/" target="_blank" rel="noopener noreferrer">Reddit · 去看原帖 ↗</a><p>AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。</p><small>投稿 · 梗雷达自动收录</small></aside>
+<div class="share-bar" hidden><button type="button" data-copy>复制链接</button>
+<button type="button" data-share hidden>分享这篇 ↗</button><span role="status" aria-live="polite"></span>
+<input aria-label="单篇网址" readonly hidden></div>
+</article><section class="next-stories"><h2>再看一篇</h2><div><a href="/stories/player-community-claude-d01ca14124/" data-story-id="player-community-claude-d01ca14124" class="read-next"><span class="byline">Claude<i></i>11.09 收录</span><strong>指个方向，Claude把整套活儿干完了</strong></a><a href="/stories/bilibili-community-glm-5191cc461d/" data-story-id="bilibili-community-glm-5191cc461d" class="read-next"><span class="byline">GLM<i></i>11.09 收录</span><strong>GLM小狐娘的末日生存：选题箱比蛋还空</strong></a></div></section>
+<a class="all-link" href="/stories/#all">翻看全部玩家故事 →</a>
+</main><footer class="reading-footer"><a href="/">回到首页</a>
+<span>角色与插画为二次创作，设定及对白均请以条目说明为准。</span>
+<a href="https://mickerbook.com/">MickerBook ↗</a></footer><aside class="pageviews" data-pageviews aria-label="页面浏览统计"><span>累计浏览 <b data-count="total">—</b></span><span>今日浏览 <b data-count="today">—</b></span><span>本页浏览 <b data-count="page">—</b></span><small data-stats-note>页面浏览次数 · 今日按北京时间计算</small><details class="reading-privacy"><summary>统计说明与选择</summary><p>浏览次数包含刷新。本站按天汇总新梗卡片展示、点击、打开、续读和分享操作。同一标签页在半小时无操作或北京午夜后重新计次。阅读统计不上传单篇阅读顺序。浏览器在本地记住最近到访日和七天内是否来过，用于估算回访。本标签页可以暂停统计，也可用浏览器的拒绝跟踪选项。</p><a href="?stats=off">暂停本标签页统计</a> · <a href="?stats=on">恢复统计</a></details></aside></body></html>

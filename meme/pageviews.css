@@ -2,3 +2,7 @@
 .pageviews span { white-space:nowrap; }
 .pageviews b { font-weight:600; font-variant-numeric:tabular-nums; }
 .pageviews small { flex-basis:100%; font-size:.72rem; opacity:.8; }
+.pageviews .reading-privacy {flex-basis:100%;font:13px/1.75 system-ui,sans-serif;color:inherit}
+.reading-privacy summary {cursor:pointer}
+.reading-privacy p {max-width:42em;margin:8px auto;text-align:left}
+.reading-privacy a {color:inherit;text-decoration:underline;text-underline-offset:3px}

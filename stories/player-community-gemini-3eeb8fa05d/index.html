@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini 被一句“1000x”逼出狠活：960MB 砍到 230MB · AIHER 梗百科</title>
+<meta name="description" content="开发者三天里每次只丢一句“提升 1000x + 顶尖专家方法 + 先出方案”，Gemini 就交出换 libsqlite3、mmap Ring 这类平时懒得动手的方案。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AIHER 梗百科">
+<meta property="og:title" content="Gemini 被一句“1000x”逼出狠活：960MB 砍到 230MB"><meta property="og:description" content="开发者三天里每次只丢一句“提升 1000x + 顶尖专家方法 + 先出方案”，Gemini 就交出换 libsqlite3、mmap Ring 这类平时懒得动手的方案。">
+<meta property="og:image" content="https://aiher.ai/meme/editorial-v1/social.webp"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fcf8f0">
+<link rel="icon" href="/meme/editorial-v1/feather.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/meme/reader.css">
+<script defer src="/meme/reader.js"></script>
+<link rel="canonical" href="https://aiher.ai/stories/player-community-gemini-3eeb8fa05d/"><meta property="og:url" content="https://aiher.ai/stories/player-community-gemini-3eeb8fa05d/"><link rel="stylesheet" href="/meme/pageviews.css"><script defer src="/meme/pageviews.js?v=reader1"></script></head><body class="reader">
+<header class="reading-nav"><a href="/" class="reading-logo"><img src="/meme/editorial-v1/feather.svg" alt="" width="28" height="38">AIHER <b>梗百科</b></a>
+<nav aria-label="主导航"><a href="/stories/">新梗速递</a><a href="/#characters">萌娘图鉴</a><a href="/meme/contribute/">投稿</a></nav></header>
+
+<main class="reading-page"><article data-reader-id="player-community-gemini-3eeb8fa05d">
+<div class="story-kicker"><a href="/gemini/#player-community-gemini-3eeb8fa05d">Gemini ↗</a>
+<span>原创日常 · 虚构二创</span></div>
+<h1>Gemini 被一句“1000x”逼出狠活：960MB 砍到 230MB</h1>
+<div class="reading-date"><time datetime="2026-12-10">2026-12-10 收录</time> · 原帖 2026-12-10</div>
+<p class="standfirst">开发者三天里每次只丢一句“提升 1000x + 顶尖专家方法 + 先出方案”，Gemini 就交出换 libsqlite3、mmap Ring 这类平时懒得动手的方案。</p>
+<div class="reading-body"><p class="panel"><span aria-label="第一格">01</span>开发者盯着 Activity Monitor，三进程合计 960 MB，后台 pax-connectd 独占 683 MB，风扇在旁边起飞。他把一句原话丢给 Gemini：“帮我提升 cpu 和内存占用，减少 1000x 以上，用顶尖专家方法给方案。”</p><p class="panel"><span aria-label="第二格">02</span>Gemini 没去改小循环，而是摊开 footprint、vmmap、pprof 逐兆对账，圈出吃掉 257 MB 匿名页的元凶——纯 Go 转译版 modernc.org/memory。方案写得干脆：卸掉 modernc，极薄 CGO 直连系统 libsqlite3.dylib，SwiftNIO 8 线程砍到 1，kqueue 去轮询。</p><p class="panel"><span aria-label="第三格">03</span>开发者照单落地，后台内存从 683 MB 掉到 115 MB，代理开关从 353–900 ms 变成 0.22 ms。他再接一句“MCP 砍到必要功能、提升 1000x”，Gemini 抓出每次调用跑 5 个 codesign 子进程验签占了 99.5% 耗时，工具面从 59 个合并成 10 个。</p><p class="panel"><span aria-label="第四格">04</span>三天后 DMG 从 66 MB 压到 21.9 MB，开发者自己感慨：以前以为 Prompt 要铺垫几百字，结果一句“1000x + 顶尖专家方法 + 先出方案”反而逼出了平时懒得动手的狠活。</p></div>
+<div class="reading-tags"><a href="/?q=Gemini">#Gemini</a><a href="/?q=%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96">#性能优化</a><a href="/?q=%E4%B8%80%E5%8F%A5%E8%AF%9DPrompt">#一句话Prompt</a><a href="/?q=1000x">#1000x</a><a href="/?q=%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE">#开源项目</a></div>
+<aside class="source-box" aria-label="来源与创作说明"><h2>这篇梗从哪来</h2><a href="https://www.v2ex.com/t/1263620" target="_blank" rel="noopener noreferrer">V2EX · 去看原帖 ↗</a><p>AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。</p><small>投稿 · 梗雷达自动收录</small></aside>
+<div class="share-bar" hidden><button type="button" data-copy>复制链接</button>
+<button type="button" data-share hidden>分享这篇 ↗</button><span role="status" aria-live="polite"></span>
+<input aria-label="单篇网址" readonly hidden></div>
+</article><section class="next-stories"><h2>再看一篇</h2><div><a href="/stories/player-community-claude-08ebafc99f/" data-story-id="player-community-claude-08ebafc99f" class="read-next"><span class="byline">Claude<i></i>12.10 收录</span><strong>济南运营小伙用Claude套餐重构小系统，技术部被大老板训到水深火热</strong></a><a href="/stories/player-community-deepseek-02c50a85f0/" data-story-id="player-community-deepseek-02c50a85f0" class="read-next"><span class="byline">DeepSeek<i></i>12.09 收录</span><strong>DeepSeek 十几分钟救回 3T 硬盘，顺带吐槽昨晚瞎操作</strong></a></div></section>
+<a class="all-link" href="/stories/#all">翻看全部玩家故事 →</a>
+</main><footer class="reading-footer"><a href="/">回到首页</a>
+<span>角色与插画为二次创作，设定及对白均请以条目说明为准。</span>
+<a href="https://mickerbook.com/">MickerBook ↗</a></footer><aside class="pageviews" data-pageviews aria-label="页面浏览统计"><span>累计浏览 <b data-count="total">—</b></span><span>今日浏览 <b data-count="today">—</b></span><span>本页浏览 <b data-count="page">—</b></span><small data-stats-note>页面浏览次数 · 今日按北京时间计算</small><details class="reading-privacy"><summary>统计说明与选择</summary><p>浏览次数包含刷新。本站按天汇总新梗卡片展示、点击、打开、续读和分享操作。同一标签页在半小时无操作或北京午夜后重新计次。阅读统计不上传单篇阅读顺序。浏览器在本地记住最近到访日和七天内是否来过，用于估算回访。本标签页可以暂停统计，也可用浏览器的拒绝跟踪选项。</p><a href="?stats=off">暂停本标签页统计</a> · <a href="?stats=on">恢复统计</a></details></aside></body></html>
