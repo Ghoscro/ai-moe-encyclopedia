@@ -1,0 +1,25 @@
+{
+  "id": "bilibili-community-deepseek-6a373fe354",
+  "character": "deepseek",
+  "title": "1214眼中的V5：花2.14块大白饭做的概念短片",
+  "summary": "UP主用deepseek v4.1 flash 1214档做了一部V5概念短片，美术资产来自GPT 6.3 Astra，自嘲花费2.14块大白饭，还吐槽缺多模态只能人工卡点。",
+  "body": "第一格：投稿账号“白鱼不是FW”把标题写成【deepseek V5 概念短片】1214眼中的V5是什么样的呢？简介里一本正经列技术栈：Canvas 2D、Playwright/Chromium逐帧渲染、ffmpeg编码合成、numpy音效合成、4K矢量重绘。旁边一行小字：短片制作 deepseek v4.1 flash 1214 high档，梁文谷时段花费2.14块大白饭。\n\n第二格：美术资产栏写着GPT 6.3 Astra，DeepSeek娘底稿来自@ZipZipPipe老师。深海军蓝、象牙白、香槟金三色体系，中英文混排。UP主感叹1214的2D动画设计确实有巨大提升，高质量美术资产一给，眼前一亮的震撼真能出来。\n\n第三格：问题也跟着来了——缺少多模态、没有原生生成引擎，极大限制发挥；没有原生音视频理解，模型对音乐的把握比较随机。想让画面刚好卡在音乐每个小节上，只能靠人工标记或者抽卡。UP主把这条差距直接点名到opus5.5。\n\n第四格：到了2.5D乃至3D，美术限制之外模型能力上限也成了限制之一，flash参数量和御三家不是一个量级。有人拿着视频同款提示词却得不到相应效果，UP主说这就是多模态和工作流多因素下很难得到稳定客观答案的原因。片尾留一句：希望未来的V5 Pro能再次让我们高呼“眩晕瘫坐”。本片为二创概念片，非官方发布。\n\n原始线索：https://www.bilibili.com/video/BV1fVmdzoEtZ/",
+  "tags": [
+    "deepseek",
+    "概念短片",
+    "二创",
+    "多模态吐槽",
+    "大白饭"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "【deepseek V5 概念短片】1214眼中的V5是什么样的呢？",
+      "url": "https://www.bilibili.com/video/BV1fVmdzoEtZ/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-17",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-17T16:09:58.621+00:00"
+}
