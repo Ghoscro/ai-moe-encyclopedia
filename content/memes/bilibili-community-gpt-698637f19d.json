@@ -1,0 +1,26 @@
+{
+  "id": "bilibili-community-gpt-698637f19d",
+  "character": "gpt",
+  "title": "GPT 6.3 Astra 扒带：12小时42%额度，三回合才准用频谱分析",
+  "summary": "玩家用GPT 6.3 Persistent在Ableton Live里扒带，12小时烧掉Pro 200的42%额度，前两回合被禁止用频谱分析，第三回合才获准，标题却写“早有预期所以不震惊瘫坐”。",
+  "body": "第一格：玩家把提示词贴进GPT 6.3 Persistent——“用Ableton Live复刻这首歌，不许用numpy频谱分析，只靠你自己。”GPT盯着工程界面，表情认真，像在凭耳朵硬扒。\n\n第二格：12小时过去，Pro 200额度只剩58%。玩家补一句“别忘了VST3，音色不还原可以换掉”。GPT默默把已做好的音色拖进替换队列，脸上写着“早说啊”。\n\n第三格：玩家终于松口：“现在允许用numpy分析频谱了。”GPT瞬间切出频谱图，表情从硬撑变成“原来可以看答案”。\n\n第四格：标题写着“因为早有预期所以不震惊瘫坐”。画面里GPT瘫在Ableton界面旁，玩家在旁边淡定喝茶——不是不震惊，是额度先震惊了。\n\n原始线索：https://www.bilibili.com/video/BV1hDmRzCExZ/",
+  "tags": [
+    "GPT",
+    "Ableton",
+    "扒带",
+    "额度消耗",
+    "频谱分析",
+    "玩家吐槽"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "【GPT 6.3 Astra】驟雨の狭間扒带还原，因为早有预期所以不震惊瘫坐",
+      "url": "https://www.bilibili.com/video/BV1hDmRzCExZ/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-17",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-18T18:13:11.841+00:00"
+}
