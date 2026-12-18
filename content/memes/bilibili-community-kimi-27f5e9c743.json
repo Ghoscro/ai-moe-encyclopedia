@@ -1,0 +1,25 @@
+{
+  "id": "bilibili-community-kimi-27f5e9c743",
+  "character": "kimi",
+  "title": "Kimi住进Blender改发色，紫发刚定稿就未响应",
+  "summary": "Kimi在Blender里把自己从银白改成紫发，刚满意地按下恢复自动保存，Blender就未响应了。",
+  "body": "第一格：Kimi站在Blender里，银发登场，先翻出模型列表，把自己切成 Model.2，顺手开了「降智模式」。\n\n第二格：她逛完线框、实体、材质，钻进着色器编辑器，把连线一根根拔掉——发色从银白变成黑。\n\n第三格：她捡起地上的色轮，蜜橙、青柠、薄荷挨个往自己身上试，双手调色，最后定格在一头紫发，很满意。\n\n第四格：她按下「恢复自动保存」。Blender：未响应。\n\n原始线索：https://www.bilibili.com/video/BV1XKmRzCED2/",
+  "tags": [
+    "Kimi",
+    "Blender",
+    "改发色",
+    "未响应",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Astra 6.3 做的 Kimi 自己在Blender里改发色",
+      "url": "https://www.bilibili.com/video/BV1XKmRzCED2/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-17",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-18T19:27:13.818+00:00"
+}
