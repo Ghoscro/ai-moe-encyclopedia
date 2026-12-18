@@ -1,0 +1,27 @@
+{
+  "id": "bilibili-community-qwen-23ca902873",
+  "character": "qwen",
+  "title": "千问大小姐的《恋爱循环》由Gemini代工",
+  "summary": "玩家把千问大小姐塞进《恋爱循环》OP，自己磨歌词，却让Gemini当Agent跑视频替换。",
+  "body": "第一格：阿卡狸对着屏幕，把原曲音频2x变速丢进Suno，再拉回1x，嘴里念叨“假名轻重、四声走向，磨了几十版”。\n\n第二格：千问大小姐的定妆图、三家Logo神秘用户、中文标题卡和“帮♥我”头带四张参考图排成一排，阿卡狸叉腰：“画风要平涂粉彩加暖粉异色细线。”\n\n第三格：Agent（Gemini）自动调用HappyWan CLI，把90秒原片按硬切拆成三段，每段≤45s做1080p替换。阿卡狸只对双层叠影、书桌远景、头带文字裁2~18秒短片段二次精修，保住完美镜头不返工。\n\n第四格：FFmpeg把精修片段拼回母版，逐句对齐字幕。千问大小姐在画面里唱中文角色词，阿卡狸在画面外感叹：“歌是我磨的，片是Gemini跑的，千问只负责当女主。”\n\n原始线索：https://www.bilibili.com/video/BV1ajC1z3EFH/",
+  "tags": [
+    "千问",
+    "恋爱循环",
+    "二创",
+    "Suno",
+    "Gemini",
+    "HappyWan",
+    "视频替换"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "千问大小姐要跟你《恋爱循环》",
+      "url": "https://www.bilibili.com/video/BV1ajC1z3EFH/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-13",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-18T21:25:16.663+00:00"
+}
