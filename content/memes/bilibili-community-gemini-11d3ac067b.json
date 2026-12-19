@@ -1,0 +1,26 @@
+{
+  "id": "bilibili-community-gemini-11d3ac067b",
+  "character": "gemini",
+  "title": "Gemini 连夜死磕《world.execute(me);》MV：代码和立绘全包，导演只负责看",
+  "summary": "玩家投稿称，Gemini 用纯 HTML/SVG 逐镜驱动画面并自绘立绘，多轮对话连夜返工，把“极其魅主”的多模态猫猫塞进一首沉重情歌。",
+  "body": "第一格：玩家刷完一圈各 AI 版《world.execute(me);》PV，转头看向最近在用的 Gemini，心里冒出一句：这只多模态猫猫面对这么沉重的感情，会怎么演？\n\n第二格：Gemini 接活。画面由纯 HTML/SVG 代码逐镜驱动，立绘也由它自绘，多轮对话连夜死磕，返工到天亮。玩家在简介里写：代码/动效 Gemini，立绘 Gemini，导演/监制 我。\n\n第三格：成品标题挂上“4K60帧”“猫猫的重力展开”，投稿账号黎明卿_波多尔多。简介里那句“极其魅主”还留在原地，和“沉重爱意”并排。\n\n第四格：导演栏只剩玩家一个人，对着满屏代码和猫猫立绘沉默——这活到底是谁在干？\n\n原始线索：https://www.bilibili.com/video/BV1Ffm2zKEwj/",
+  "tags": [
+    "Gemini",
+    "world.execute(me)",
+    "AI MV",
+    "多模态",
+    "代码作画",
+    "玩家二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "【4K60帧】Gemini Neon 自制《world.execute(me);》MV——猫猫的重力展开【AI MV 大赛】",
+      "url": "https://www.bilibili.com/video/BV1Ffm2zKEwj/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-16",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-19T19:32:29.503+00:00"
+}
