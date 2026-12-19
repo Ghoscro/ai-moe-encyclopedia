@@ -1,0 +1,26 @@
+{
+  "id": "bilibili-community-deepseek-f1063dc6b0",
+  "character": "deepseek",
+  "title": "DeepSeek 六轮对话造出极地游戏，人类只负责点发布",
+  "summary": "玩家投稿称，DeepSeek-4.1-Flash 1214 用六轮对话、8 元成本完成从游戏制作到剪辑的《白境 · FROZEN HORIZON》，人类只负责发布。",
+  "body": "第一格：人类盯着屏幕，手指悬在发布键上，表情严肃。旁边一行小字：本视频从游戏制作到剪辑全程由 DeepSeek-4.1-Flash 1214 完成。\n\n第二格：DeepSeek 的账号头像从屏幕角落探出来，递上一张清单：六轮对话、max 思考模式、消耗 RMB 8 元。人类接过清单，表情从严肃变成困惑。\n\n第三格：画面切到浏览器里的极地冰原，六驱越野车一镜到底驶过风蚀冰脊、蓝冰、冻船、极地营地、观测站、冰拱，每经过一处就弹出发现卡片。DeepSeek 在角落淡定标注：实时 WebGL 渲染，不是视频特效。\n\n第四格：极夜降临，极光铺满头顶。人类终于按下发布键，配文只有一句：发布由我（人类）完成。DeepSeek 在旁边补了一句：片尾标题卡是后期加的，别算我头上。\n\n原始线索：https://www.bilibili.com/video/BV1qMUcziE5P/",
+  "tags": [
+    "DeepSeek",
+    "一句话出金",
+    "极地游戏",
+    "WebGL",
+    "人机分工",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "DeepSeek-4.1-Flash 1214 一句话单抽出金之作-《白境 · FROZEN HORIZON》",
+      "url": "https://www.bilibili.com/video/BV1qMUcziE5P/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-14",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-19T18:02:03.307+00:00"
+}
