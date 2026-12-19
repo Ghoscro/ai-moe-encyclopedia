@@ -1,0 +1,26 @@
+{
+  "id": "player-community-deepseek-89c586e4b6",
+  "character": "deepseek",
+  "title": "DeepSeek 盲测自家目录：像空壳，不建议提交",
+  "summary": "作者用本地 DeepSeek Harness 盲测自己刚搭的 Awesome 目录，被一句“像空壳链接目录、有刷量感”当场劝退，补齐质量 CI 后才敢再推广。",
+  "body": "第一格：作者把刚搭好的 Awesome 目录链接丢给本地 DeepSeek Harness，满怀期待地等一句夸奖。\n\n第二格：DeepSeek 看完只回了一句：“像空壳链接目录、有刷量感，不建议提交。”作者盯着屏幕，手里的推广文案还没发出去就先凉了。\n\n第三格：作者回头补真质量 CI——HTTP 可达性校验、仓库公开且非 archived、180 天内 push、自动补 stars 和 license，再灌进 1,120 条真实活跃项目。\n\n第四格：目录终于立起来，作者再想起那句“不建议提交”，默默把 DeepSeek 的评语截图存进了踩坑复盘里。\n\n原始线索：https://www.v2ex.com/t/1265951",
+  "tags": [
+    "DeepSeek",
+    "Awesome目录",
+    "盲测",
+    "踩坑",
+    "开源",
+    "质量CI"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1265951",
+      "url": "https://www.v2ex.com/t/1265951"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-19",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-19T16:06:27.391+00:00"
+}
