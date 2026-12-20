@@ -1,0 +1,27 @@
+{
+  "id": "player-community-qwen-002c2bf774",
+  "character": "qwen",
+  "title": "Claude和Gemini拒做数据集，Qwen默默接盘25个谬误",
+  "summary": "玩家训练小模型识别谬误，Claude和Gemini连数据集都不肯生成，Qwen却默默接下25个找不到数据的谬误。",
+  "body": "第一格：玩家对着屏幕挠头，旁边堆着Rolf Dobelli的书，自言自语：“就想做个网站，展示HN上大家犯的谬误，纯属图一乐。”\n\n第二格：玩家敲键盘向Claude和Gemini要数据集，两个对话框同时弹出礼貌的拒绝，玩家表情凝固：“连fun project都不给生成？”\n\n第三格：玩家转向Qwen，输入“帮我生成这25个谬误的数据集”，Qwen对话框亮起，开始一行行吐数据，玩家眼睛发亮。\n\n第四格：玩家把Qwen生成的数据集拖进训练脚本，屏幕角落显示“25 fallacies covered”，玩家笑着耸肩：“行吧，那就Qwen。”\n\n原始线索：https://news.ycombinator.com/item?id=50968203",
+  "tags": [
+    "Qwen",
+    "数据集",
+    "谬误识别",
+    "玩家吐槽",
+    "HN",
+    "小模型",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=50968203",
+      "url": "https://news.ycombinator.com/item?id=50968203"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-20",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-20T22:54:27.299+00:00"
+}
