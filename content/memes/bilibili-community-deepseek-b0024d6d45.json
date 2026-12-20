@@ -1,0 +1,25 @@
+{
+  "id": "bilibili-community-deepseek-b0024d6d45",
+  "character": "deepseek",
+  "title": "DeepSeek 1214：百万字对答如流，数到 3 就背圆周率",
+  "summary": "DeepSeek 1214 号称百万字长文对答如流，实测从 1 数到 20 却在 25 次里崩了 21 次，甚至数到 3 突然背起圆周率。",
+  "body": "第一格：投稿账号“AI天才焗”举着“100万字长文对答如流”的招牌，DeepSeek 1214 坐在旁边一脸自信。\n\n第二格：测试开始，DeepSeek 1214 从 1 数到 2，一切正常。\n\n第三格：数到 3，DeepSeek 1214 突然抬头，嘴里蹦出“3.1415926……”，旁边计数器显示 25 次里崩了 21 次。\n\n第四格：投稿账号“AI天才焗”拿着放大镜钻进第 20 层权重找真凶，DeepSeek 1214 在身后小声说：“我只是想背个圆周率。”\n\n（以上对白均为虚构二创）\n\n原始线索：https://www.bilibili.com/video/BV1faUKzsEUf/",
+  "tags": [
+    "DeepSeek",
+    "数数",
+    "圆周率",
+    "Bug",
+    "实测"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "跟 DeepSeek 1214 打声招呼就胡言乱语？实测 25 次崩 21 次，大白话讲透离谱 Bug 真相",
+      "url": "https://www.bilibili.com/video/BV1faUKzsEUf/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-15",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-20T18:35:49.194+00:00"
+}
