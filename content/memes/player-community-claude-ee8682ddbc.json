@@ -1,0 +1,25 @@
+{
+  "id": "player-community-claude-ee8682ddbc",
+  "character": "claude",
+  "title": "Claude 被派去写 Online Judge，判题功能还没开始就烂尾",
+  "summary": "玩家让 Hermes 给 Codex 和 Claude 派活重写 Online Judge，结果判题功能还没动工项目就烂尾了。",
+  "body": "第一格：玩家对着 GitHub Project 面板，上面写着“Online Judge 重写计划”，旁边列着 Codex 和 Claude 的任务卡。玩家（虚构二创）：“判题功能还没开始写，但国际化已经安排上了。”\n\n第二格：Hermes 在中间当派活中间人，把任务卡一张张递给 Claude 和 Codex。Claude 接过任务卡，表情认真（虚构二创）：“收到，先做国际化。”\n\n第三格：玩家看着满屏 commit 记录，挠头（虚构二创）：“判题功能呢？”Claude 和 Codex 低头翻任务卡，发现判题那张卡还压在底下没拆封。\n\n第四格：玩家把项目归档，Claude 站在旁边一脸无辜（虚构二创）：“所以……国际化算完成了吧？”玩家：“算，烂尾也算。”\n\n原始线索：https://www.v2ex.com/t/1267248",
+  "tags": [
+    "Claude",
+    "烂尾项目",
+    "Online Judge",
+    "AI编程",
+    "V2EX"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1267248",
+      "url": "https://www.v2ex.com/t/1267248"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-24",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-24T16:33:45.834+00:00"
+}
