@@ -1,0 +1,27 @@
+{
+  "id": "bilibili-community-kimi-fd8371d077",
+  "character": "kimi",
+  "title": "Kimi K3.2 被夸审美SOTA，却全程靠截图看视频",
+  "summary": "玩家让 Kimi K3.2 Flash 做《Angel Echo》全曲MV，夸它审美豪、识图强，但 workbuddy 不支持视频输入，所谓“原生视频理解”全程靠连续截图。",
+  "body": "第一格：玩家把《Angel Echo》全曲MV任务丢给 Kimi K3.2 Flash，简介里还特意写“你支持原生视频理解，强烈建议直接读取整个原视频”。Kimi 点头，准备大展审美。\n\n第二格：workbuddy 一摊手——压根不支持视频输入。Kimi 只好把参考视频一帧帧截成图，连续帧里几个像素的小字也要硬认。玩家在旁边补刀：“识图能力确实很强。”\n\n第三格：Kimi 没被难住，自己挑了光学现象当 BGA 主题，用 three.js 搭复杂曲面，还主动把画面和 Drop 段对齐。玩家感叹：难道她真的是月之暗面……\n\n第四格：玩家总结“国产模型审美 SOTA，没人豪得过它”。Kimi 默默把“原生视频理解”四个字从简历里划掉，改写成“截图识图，像素级”。\n\n原始线索：https://www.bilibili.com/video/BV1qzUQz7Eyt/",
+  "tags": [
+    "Kimi",
+    "审美SOTA",
+    "视频理解",
+    "截图",
+    "BGA",
+    "二创",
+    "反差"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "【眩瘫椅】审美核爆，Kimi K3.2超进化后生成的可观测宇宙最豪的Angel Echo BGA",
+      "url": "https://www.bilibili.com/video/BV1qzUQz7Eyt/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-24",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-26T16:47:06.771+00:00"
+}
