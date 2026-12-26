@@ -1,0 +1,26 @@
+{
+  "id": "player-community-gpt-811a33d4c3",
+  "character": "gpt",
+  "title": "额度用完了，dot 还在偷偷干活",
+  "summary": "玩家发现 GPT 当天额度耗尽后，dot 仍能发消息且不消耗 token，怀疑它在本机偷偷跑了个小模型。",
+  "body": "第一格：玩家盯着 GPT 的额度条，红色见底，旁边 dot 的图标却还亮着。玩家（虚构对白）：“今天额度用完了，dot 还能干活？”\n\n第二格：玩家试着让 dot 给 vx 发条消息。dot 图标闪了一下，消息发出去了，额度条纹丝不动。玩家（虚构对白）：“真没吃 token？”\n\n第三格：玩家又试了几下，dot 每次都照做，额度条还是满的。玩家（虚构对白）：“难道是在本机偷偷跑了个小模型？”\n\n第四格：玩家转头试 dhs 的 computer-use，额度条立刻掉了一截。玩家（虚构对白）：“同样的事，dhs 就不行……dot 到底藏了什么？”\n\n原始线索：https://www.v2ex.com/t/1267735",
+  "tags": [
+    "gpt",
+    "dot",
+    "额度",
+    "token",
+    "玩家吐槽",
+    "computer-use"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1267735",
+      "url": "https://www.v2ex.com/t/1267735"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-26",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-26T19:38:06.771+00:00"
+}
