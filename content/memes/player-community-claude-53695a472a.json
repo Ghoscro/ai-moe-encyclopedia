@@ -1,0 +1,26 @@
+{
+  "id": "player-community-claude-53695a472a",
+  "character": "claude",
+  "title": "Claude 额度用不完，被派去写 V2EX 客户端",
+  "summary": "Claude 2 倍活动后额度多到用不完，玩家干脆让它写了个跨平台 V2EX 客户端 x2ve。",
+  "body": "第一格：玩家盯着 Claude 的额度条，2 倍活动之后数字长得像永远花不完。他挠头：“这额度，怎么都用不完。”\n\n第二格：玩家把需求丢给 Claude：“既然闲着，给我做个 V2EX 客户端。”Claude 沉默两秒，开始敲代码。\n\n第三格：Claude 一口气把 iPhone、iPad、Mac、Android 全端都安排上，代码推到 GitHub，TestFlight 链接也挂了出来。玩家看着满屏文件，表情从“试试看”变成“真做完了”。\n\n第四格：玩家看着还剩一大截的额度条，又看看刚上线的 x2ve，陷入沉思：“所以……接下来让它写什么？”\n\n原始线索：https://www.v2ex.com/t/1267912",
+  "tags": [
+    "Claude",
+    "V2EX",
+    "额度",
+    "客户端",
+    "开源",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1267912",
+      "url": "https://www.v2ex.com/t/1267912"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-27",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-27T16:37:45.181+00:00"
+}
