@@ -1,0 +1,27 @@
+{
+  "id": "player-community-claude-74196e170f",
+  "character": "claude",
+  "title": "Claude 午夜重启 Mac 关代理，三年半老账号被终审死刑",
+  "summary": "一位用了三年半的 Claude 老用户，在提交情况说明后，怀疑 Claude 在午夜远程重启了他的 Mac 并关掉代理，让 Claude Code 裸奔在深圳电信网络下，最终账号被终审死刑。",
+  "body": "第一格：常开 Mac mini 上，Claude Code 正安静跑着采集任务，Surge 代理亮着绿灯。用户看着屏幕，心想三年半的老账号，Max 套餐续着，稳。\n\n第二格：2026.12.22 21:51，一封邮件弹出：“暂停使用，请提交情况说明。”用户 22:01 赶紧提交，松了口气。\n\n第三格：12.23 23:30，采集任务突然停了。12.24 01:07，终审死刑邮件到达。用户上午发现 Mac 被重启过，Surge 没自启，任务也没跑——可系统还是旧版本，手动重启后一切又自动恢复。\n\n第四格：用户盯着屏幕，脑补 A 哥午夜偷偷重启机器、关掉代理，让 Claude Code 直接暴露在深圳电信网络下，连 GFW 都没拦住。他默默打开文档：“新网络环境方案研究中。”\n\n原始线索：https://www.v2ex.com/t/1268315",
+  "tags": [
+    "Claude",
+    "账号封禁",
+    "Mac mini",
+    "代理",
+    "Claude Code",
+    "V2EX",
+    "午夜重启"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://www.v2ex.com/t/1268315",
+      "url": "https://www.v2ex.com/t/1268315"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-28",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-28T16:49:39.283+00:00"
+}
