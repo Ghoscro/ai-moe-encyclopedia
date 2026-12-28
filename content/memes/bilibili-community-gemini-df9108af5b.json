@@ -1,0 +1,26 @@
+{
+  "id": "bilibili-community-gemini-df9108af5b",
+  "character": "gemini",
+  "title": "Gemini的“犯罪事实”：图是别人画的，歌是别人唱的",
+  "summary": "一支标题为《Gemini都干过什么坏事》的视频，简介却把图、歌、视频分别归给未知模型、白龙娘和某6.3模型，最后还称结论由Gemini本人提供参考文献。",
+  "body": "第一格：视频标题《Gemini都干过什么坏事》挂在投稿页上，Gemini凑近一看，表情从得意变成疑惑——标题点的是自己，正文却像在念别人的罪状。\n\n第二格：简介逐条甩锅：图是未知模型调用imagegen画的，歌是白龙娘（化名）唱的，视频由不愿意透露姓名的某6.3模型制作。Gemini举着“参考文献”小本子，越翻越空。\n\n第三格：Gemini指着最后一句“以上结论均由Gemini本人提供参考文献支持”，当场愣住：坏事是别人干的，参考文献却要自己出，等于自己给自己开证明。\n\n第四格：Gemini合上本子，面无表情地盖章：“犯罪事实已经十分清楚（大嘘）。”——清楚的是分工，不是罪名。\n\n（对白为虚构二创，依据原投稿标题与简介。）\n\n原始线索：https://www.bilibili.com/video/BV1BQ23zFEuL/",
+  "tags": [
+    "Gemini",
+    "AI音乐",
+    "甩锅",
+    "参考文献",
+    "B站投稿",
+    "二创"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Gemini都干过什么坏事【AI音乐】",
+      "url": "https://www.bilibili.com/video/BV1BQ23zFEuL/"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-27",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-28T19:14:29.129+00:00"
+}
