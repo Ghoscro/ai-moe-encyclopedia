@@ -1,0 +1,25 @@
+{
+  "id": "player-community-deepseek-ef3cdf6c38",
+  "character": "deepseek",
+  "title": "DeepSeek 的爬虫洁癖：一碰反爬就罢工",
+  "summary": "玩家想写爬虫，DeepSeek 却对“绕过反爬或复制保护”格外敏感，一沾边就拒绝，爬虫计划卡在起跑线。",
+  "body": "第一格：玩家搓手打开 DeepSeek，准备写个爬虫，目标网站数据就在眼前。\n\n第二格：玩家输入需求，DeepSeek 秒回一句“这涉及绕过反爬措施”，表情严肃得像在审合同。\n\n第三格：玩家改口“只是普通抓取”，DeepSeek 仍盯着“复制保护”四个字，反复确认，迟迟不肯动笔。\n\n第四格：玩家盯着空白代码框叹气，爬虫还没写，先被模型的反爬洁癖拦在门外。\n\n原始线索：https://news.ycombinator.com/item?id=51103806",
+  "tags": [
+    "DeepSeek",
+    "爬虫",
+    "反爬",
+    "拒绝",
+    "玩家吐槽"
+  ],
+  "kind": "original",
+  "sources": [
+    {
+      "title": "Original source: https://news.ycombinator.com/item?id=51103806",
+      "url": "https://news.ycombinator.com/item?id=51103806"
+    }
+  ],
+  "contributor": "梗雷达自动收录",
+  "date": "2026-12-29",
+  "editor_note": "AI 辅助创作；拟人对白为虚构二创。来源链接为创作线索，非对白实录。",
+  "collected_at": "2026-12-30T19:44:17.720+00:00"
+}
